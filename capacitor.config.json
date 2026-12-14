@@ -1,6 +1,7 @@
+
 {
   "appId": "dz.ba13pro.app",
   "appName": "BA13 PRO DZ",
-  "webDir": "www",
+  "webDir": "dist",
   "bundledWebRuntime": false
 }
