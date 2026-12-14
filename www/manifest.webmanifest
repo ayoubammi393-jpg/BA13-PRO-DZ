@@ -1,0 +1,11 @@
+{
+  "name": "BA13 PRO DZ",
+  "short_name": "BA13 PRO",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#12304a",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": []
+}

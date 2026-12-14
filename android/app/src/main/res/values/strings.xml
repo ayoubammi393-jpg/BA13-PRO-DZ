@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BA13 PRO DZ</string>
+    <string name="title_activity_main">BA13 PRO DZ</string>
+    <string name="package_name">dz.ba13pro.app</string>
+    <string name="custom_url_scheme">dz.ba13pro.app</string>
+</resources>
