@@ -1,10 +1,11 @@
+
 {
   "name": "ba13-pro-dz",
   "version": "1.0.0",
   "description": "BA13 PRO DZ",
   "main": "index.js",
   "scripts": {
-    "build": "vite build",
+    "build": "vite build www --outDir ../dist",
     "android:sync": "npx cap sync android"
   },
   "dependencies": {
