@@ -60,6 +60,29 @@ body[data-theme="dark"] .service-art{background:linear-gradient(135deg,#263c49,#
 @media(max-width:430px){.library-tools{grid-template-columns:1fr}.library-tools .full{grid-column:auto}.settings-row{align-items:flex-start;flex-direction:column}.settings-row select{max-width:none}}
 @media print{header,nav,#calc,#materials,#projects,#settings,#help,#serviceCards,#tradeCalculator,#tradeInvoices,#tradeExport,.actions{display:none!important}#services{display:block!important}.card{box-shadow:none;border:0}body{background:#fff}}
 
+
+/* BA13 PRO DZ — Professional library design */
+.service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.service-card{border:1px solid var(--line);border-radius:18px;min-width:0;transition:transform .18s,border-color .18s,box-shadow .18s}
+.service-card:active{transform:scale(.97)}
+.service-card.active{outline:0;border:2px solid var(--blue);box-shadow:0 5px 18px #176b8728}
+.service-art{height:132px;position:relative;background:linear-gradient(145deg,#e1edf2,#f5f8fa)}
+.service-art img{object-fit:cover;transition:transform .25s}
+.service-card:active .service-art img{transform:scale(1.04)}
+.service-card b{font-size:14px;line-height:1.5;padding:12px 12px 4px}
+.service-card small{font-size:12px;line-height:1.6;min-height:38px}
+#services>.card:first-child{border-radius:20px}
+#serviceSearch,#serviceCategory{border-radius:13px}
+#tradeCalculator,#tradeResult{border-radius:20px}
+nav{padding:3px 1px 8px;scrollbar-width:thin}
+nav button{border-radius:14px;transition:background .2s}
+.metric{border:1px solid #dce9ee}
+body[data-theme="dark"] .metric{border-color:#30434f}
+body[data-theme="dark"] .service-card{border-color:#30434f}
+body[data-theme="dark"] .service-card.active{border-color:#55b5d0}
+body[data-theme="dark"] .service-art{background:linear-gradient(145deg,#263c49,#1c303b)}
+@media(min-width:520px){.service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.service-art{height:145px}}
+
 </style>
 </head>
 <body>
@@ -232,7 +255,7 @@ let last={};
 const mats=[["لوح BA13","board"],["Fourrure F47","f47"],["Rail / Cornière","rail"],["Montant","stud"],["Suspente","hanger"],["Éclisse / raccord","splice"],["Vis TTPC","screws"],["Bande à joint","tape"],["Enduit","putty"],["Isolant","insulation"]];
 const defaults={board:0,f47:0,rail:0,stud:0,hanger:0,splice:0,screws:0,tape:0,putty:0,insulation:0};
 function prices(){return JSON.parse(localStorage.getItem('ba13prices')||JSON.stringify(defaults))}
-function renderPrices(){let p=prices();$('priceFields').innerHTML=mats.map(([name,key])=>`<div><label>${name} — دج</label><input type="number" min="0" data-price="${key}" value="${p[key]||0}"></div>`).join('');$('materialList').innerHTML=mats.map(([n,k])=>`<p>${n}: <b>${money(p[k]||0)}</b></p>`).join('')}
+function renderPrices(){let p=prices();$('priceFields').innerHTML=mats.map(([name,key])=>`<div><label>${name} — دج</label><input type="number" min="0" data-price="${key}" value="${p[key]||0}"></div>`).join('');$('materialList').innerHTML=mats.map(([n,k])=>`<p>${n}: <b>${money(p[k]||0)}</b></p>`).join('');if(typeof currentLanguage!=='undefined')applyLanguage(currentLanguage);}
 function calc(){let a=+ $('area').value||0,m=+$('matRate').value||0,l=+$('laborRate').value||0,p=+$('profit').value||0;let mc=a*m,lc=a*l,pc=(mc+lc)*p/100;let L=+$('roomL').value||0,W=+$('roomW').value||0,fs=+$('f47space').value||0,hs=+$('hangspace').value||0,bL=+$('boardL').value||0,bW=+$('boardW').value||0;let lines=(W>0&&fs>0)?Math.ceil(W/(fs/100))+1:0, fLen=lines*L, hangers=(L>0&&hs>0&&lines>0)?lines*(Math.ceil(L/(hs/100))+1):0, perimeter=2*(L+W), boards=(bL>0&&bW>0)?Math.ceil((L*W)/(bL*bW)):0;let rc=+$('rectCount').value||0,rL=+$('rectL').value||0,rW=+$('rectW').value||0,sc=+$('squareCount').value||0,ss=+$('squareSide').value||0,lr=+$('ledRate').value||0;let rp=rc*2*(rL+rW),sp=sc*4*ss,led=rp+sp,ledc=led*lr;last={client:$('client').value||'مشروع بلاكو',kind:$('kind').selectedOptions[0].text,area:a,materials:mc,labor:lc,profit:pc,total:mc+lc+pc, f47Lines:lines,f47Length:fLen,hangers:hangers,perimeter:perimeter,boards:boards,rectPerimeter:rp,squarePerimeter:sp,ledLength:led,ledCost:ledc};$('rectPerim').textContent=rp.toFixed(1)+' م';$('squarePerim').textContent=sp.toFixed(1)+' م';$('ledLength').textContent=led.toFixed(1)+' م';$('ledCost').textContent=money(ledc);$('materialsCost').textContent=money(mc);$('laborCost').textContent=money(lc);$('profitCost').textContent=money(pc);$('areaOut').textContent=a+' م²';$('grandTotal').textContent=money(last.total);$('f47count').textContent=lines+' خط';$('f47length').textContent=fLen.toFixed(1)+' م';$('hangcount').textContent=hangers+' حبة';$('railLength').textContent=perimeter.toFixed(1)+' م';$('boardCount').textContent=boards+' لوح';$('geoArea').textContent=(L*W).toFixed(2)+' م²';renderPlan()}
 
 
@@ -286,7 +309,7 @@ $('calculate').onclick=calc;
 $('save').onclick=()=>{calc();let arr=JSON.parse(localStorage.getItem('ba13projects')||'[]');arr.unshift({...last,date:new Date().toLocaleDateString('fr-DZ')});localStorage.setItem('ba13projects',JSON.stringify(arr));renderProjects();alert('تم حفظ المشروع على هذا الجهاز')};
 $('share').onclick=()=>{calc();let s=`عرض سعر — BA13 PRO DZ\nالمشروع: ${last.client}\nالأشغال: ${last.kind}\nالمساحة: ${last.area} م²\nالمواد: ${money(last.materials)}\nاليد العاملة: ${money(last.labor)}\nالربح: ${money(last.profit)}\nالمجموع: ${money(last.total)}\n\nكشف سقف F47 التقديري:\nخطوط F47: ${last.f47Lines}\nطول F47: ${last.f47Length.toFixed(1)} م\nSuspentes: ${last.hangers}\nRail محيطي: ${last.perimeter.toFixed(1)} م\nألواح BA13: ${last.boards}\nمحيط المستطيلات: ${last.rectPerimeter.toFixed(1)} م\nمحيط المربعات: ${last.squarePerimeter.toFixed(1)} م\nLED الصافي: ${last.ledLength.toFixed(1)} م\nتكلفة LED: ${money(last.ledCost)}`;navigator.clipboard?.writeText(s).then(()=>alert('تم نسخ عرض السعر')).catch(()=>alert(s))};
 $('savePrices').onclick=()=>{let p={};document.querySelectorAll('[data-price]').forEach(x=>p[x.dataset.price]=+x.value||0);localStorage.setItem('ba13prices',JSON.stringify(p));renderPrices();alert('تم حفظ الأسعار')};
-function renderProjects(){let a=JSON.parse(localStorage.getItem('ba13projects')||'[]');$('projectList').innerHTML=a.length?a.map(x=>`<div class="project"><b>${x.client}</b><p>${x.kind} — ${x.area} م²</p><b>${money(x.total)}</b><small> — ${x.date}</small></div>`).join(''):'لا توجد مشاريع محفوظة بعد.'}
+function renderProjects(){let a=JSON.parse(localStorage.getItem('ba13projects')||'[]');$('projectList').innerHTML=a.length?a.map(x=>`<div class="project"><b>${x.client}</b><p>${x.kind} — ${x.area} م²</p><b>${money(x.total)}</b><small> — ${x.date}</small></div>`).join(''):'لا توجد مشاريع محفوظة بعد.';if(typeof currentLanguage!=='undefined')applyLanguage(currentLanguage);}
 function exportBackup(){const backup={app:'BA13-PRO-DZ',version:2,createdAt:new Date().toISOString(),projects:JSON.parse(localStorage.getItem('ba13projects')||'[]'),invoices:JSON.parse(localStorage.getItem('ba13Invoices')||'[]'),prices:prices(),settings:JSON.parse(localStorage.getItem('ba13settings')||'{}'),language:localStorage.getItem('ba13language')||'ar'};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='BA13-PRO-DZ-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('export').onclick=exportBackup;
 $('settingsExport').onclick=exportBackup;
@@ -354,7 +377,7 @@ function tradeCalculate(){
 function renderTradeInvoices(){
  const a=JSON.parse(localStorage.getItem('ba13Invoices')||'[]');
  $('tradeInvoices').innerHTML=a.length?a.map((x,i)=>`<div class="invoice"><b>${x.service}</b><p>${x.client} — ${x.date}</p><b>${money(x.total)}</b></div>`).join(''):'لا توجد فواتير محفوظة بعد.';
-}
+if(typeof currentLanguage!=='undefined')applyLanguage(currentLanguage);}
 $('tradeCalc').onclick=tradeCalculate;
 $('tradeReset').onclick=()=>{['tradeClient','tradeQty','tradeL','tradeW','tradeH','tradeMaterialRate','tradeLaborRate','tradeExpenses'].forEach(id=>$(id).value='');$('tradeProfitRate').value=15;$('tradeResult').classList.add('hidden')};
 $('tradeSave').onclick=()=>{if(!tradeCalculate())return;let a=JSON.parse(localStorage.getItem('ba13Invoices')||'[]');a.unshift(tradeLast);localStorage.setItem('ba13Invoices',JSON.stringify(a));renderTradeInvoices();alert('تم حفظ الفاتورة على هذا الجهاز')};
@@ -373,6 +396,24 @@ Object.assign(translations.en,{
 'مكتبة الأعمال':'Work Library','البحث في المكتبة':'Search the library','ابحث عن تخصص مثل الكهرباء أو البلاكو':'Search a trade, e.g. electrical or BA13','تصنيف الأعمال':'Work categories','كل الأعمال':'All work','الهيكل والأساسات':'Structure and foundations','التشطيبات والديكور':'Finishing and decoration','التجهيزات والشبكات':'Installations and networks','الإعدادات':'Settings','إعدادات التطبيق':'App settings','لغة التطبيق':'App language','تغيير لغة جميع أقسام التطبيق.':'Change the language across the app.','المظهر':'Appearance','اختر الوضع الفاتح أو الليلي.':'Choose light or dark mode.','نهاري':'Light','ليلي':'Dark','العملة':'Currency','العملة المعتمدة في الحسابات والأسعار.':'Currency used for calculations and prices.','الدينار الجزائري (DZD)':'Algerian dinar (DZD)','النسخ الاحتياطي واسترجاع البيانات':'Backup and restore','احتفظ بنسخة من مشاريعك وفواتيرك وأسعار المواد وإعداداتك، ويمكنك استرجاعها لاحقاً على هذا الجهاز.':'Back up your projects, invoices, material prices and settings for later restoration on this device.','تصدير نسخة احتياطية كاملة':'Export full backup','استرجاع نسخة احتياطية (JSON)':'Restore backup (JSON)','حول التطبيق':'About','حاسبة ومكتبة أعمال البناء والتشطيب — الجزائر.':'Construction and finishing work calculator and library — Algeria.','لا توجد نتائج. جرّب كلمة بحث أخرى أو اختر كل الأعمال.':'No results. Try another search or select all work.','تم استرجاع النسخة الاحتياطية بنجاح.':'Backup restored successfully.','تعذر استرجاع النسخة: تأكد من اختيار ملف BA13 PRO DZ الصحيح.':'Could not restore: choose a valid BA13 PRO DZ backup file.',
 'الحفر والردم':'Excavation and backfilling','الأساسات والخرسانة':'Foundations and concrete','الحديد والتسليح':'Steel and reinforcement','البناء بالطوب والحجر':'Brick and stone masonry','الأعمدة والجسور والسلالم':'Columns, beams and stairs','البلاكو BA13 والأسقف':'BA13 and ceilings','التلييس واللياسة':'Plastering and rendering','الجبس والديكور':'Gypsum and decoration','العزل المائي والحراري':'Waterproofing and thermal insulation','السيراميك والرخام':'Ceramic and marble','الطلاء والدهان':'Painting','الكهرباء والإنارة':'Electrical and lighting','السباكة والصرف الصحي':'Plumbing and drainage','الأبواب والنوافذ والألمنيوم':'Doors, windows and aluminum','الواجهات الخارجية':'Exterior facades','التدفئة والتكييف':'Heating and air conditioning'
 });
+
+Object.assign(translations.fr,{
+'لوح BA13':'Plaque BA13','Fourrure F47':'Fourrure F47','Rail / Cornière':'Rail / Cornière','Montant':'Montant','Suspente':'Suspente','Éclisse / raccord':'Éclisse / raccord','Vis TTPC':'Vis TTPC','Bande à joint':'Bande à joint','Enduit':'Enduit','Isolant':'Isolant',
+'دج':'DZD','م²':'m²','م³':'m³','م ط':'m linéaire','وحدة':'unité','خط':'ligne','حبة':'pièce','م':'m',
+'أدخل كمية أو قياسات صحيحة أكبر من صفر.':'Saisissez une quantité ou des dimensions valides supérieures à zéro.',
+'زبون':'Client','تم حفظ الأسعار':'Prix enregistrés','تم نسخ عرض السعر':'Devis copié',
+'لا توجد مشاريع محفوظة بعد.':'Aucun projet enregistré.','لا توجد فواتير محفوظة بعد.':'Aucune facture enregistrée.',
+'تم حفظ المشروع على هذا الجهاز':'Projet enregistré sur cet appareil','تم حفظ الفاتورة على هذا الجهاز':'Facture enregistrée sur cet appareil'
+});
+Object.assign(translations.en,{
+'لوح BA13':'BA13 board','Fourrure F47':'F47 furring channel','Rail / Cornière':'Track / Angle bead','Montant':'Stud','Suspente':'Hanger','Éclisse / raccord':'Connector / splice','Vis TTPC':'Drywall screws','Bande à joint':'Joint tape','Enduit':'Joint compound','Isolant':'Insulation',
+'دج':'DZD','م²':'m²','م³':'m³','م ط':'linear m','وحدة':'unit','خط':'line','حبة':'piece','م':'m',
+'أدخل كمية أو قياسات صحيحة أكبر من صفر.':'Enter a valid quantity or dimensions greater than zero.',
+'زبون':'Customer','تم حفظ الأسعار':'Prices saved','تم نسخ عرض السعر':'Quotation copied',
+'لا توجد مشاريع محفوظة بعد.':'No projects saved yet.','لا توجد فواتير محفوظة بعد.':'No invoices saved yet.',
+'تم حفظ المشروع على هذا الجهاز':'Project saved on this device','تم حفظ الفاتورة على هذا الجهاز':'Invoice saved on this device'
+});
+
 let currentLanguage=localStorage.getItem('ba13language')||'ar';
 const originalText=new WeakMap(), originalPlaceholders=new WeakMap(), originalOptions=new WeakMap();
 function applyLanguage(lang){currentLanguage=translations[lang]?lang:'ar';localStorage.setItem('ba13language',currentLanguage);document.documentElement.lang=currentLanguage;document.documentElement.dir=currentLanguage==='ar'?'rtl':'ltr';$('languageSelect').value=currentLanguage;if($('settingsLanguage'))$('settingsLanguage').value=currentLanguage;const dict=translations[currentLanguage]||{};const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=walk.nextNode()){if(!originalText.has(n))originalText.set(n,n.nodeValue);const raw=originalText.get(n),trim=raw.trim();n.nodeValue=dict[trim]?raw.replace(trim,dict[trim]):raw;}document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(el=>{if(!originalPlaceholders.has(el))originalPlaceholders.set(el,el.placeholder);const v=originalPlaceholders.get(el);el.placeholder=dict[v]||v});document.querySelectorAll('option').forEach(el=>{if(!originalOptions.has(el))originalOptions.set(el,el.textContent);const v=originalOptions.get(el).trim();el.textContent=dict[v]||originalOptions.get(el)});document.querySelectorAll('[aria-label]').forEach(el=>{if(dict[el.getAttribute('aria-label')])el.setAttribute('aria-label',dict[el.getAttribute('aria-label')])});}
