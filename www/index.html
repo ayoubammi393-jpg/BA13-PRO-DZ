@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#12304a"><meta name="description" content="حاسبة مشاريع البلاكو BA13 في الجزائر">
+<meta name="theme-color" content="#12304a"><meta name="description" content="حاسبة جميع تخصصات البناء في الجزائر">
 <link rel="manifest" href="manifest.webmanifest">
 <title>BA13 PRO DZ</title>
 <style>
@@ -36,13 +36,37 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 5px;
 @media(max-width:430px){.preview3d-wrap{height:240px}.preview3d{width:88%}}
 
 @media(max-width:430px){.grid{grid-template-columns:1fr 1fr}header h1{font-size:22px}}
+
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.service-card{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff;padding:0;text-align:right;color:var(--navy);cursor:pointer;box-shadow:0 3px 10px #193b4b0a}
+.service-card.active{outline:3px solid #176b87}
+.service-art{height:112px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#dcecf2,#edf4f6);overflow:hidden}.service-art img{width:100%;height:100%;object-fit:cover;display:block}
+.service-card b{display:block;padding:11px 12px 3px;font-size:14px}
+.service-card small{display:block;padding:0 12px 12px;color:var(--muted);font-size:11px}
+.invoice{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
+@media(min-width:600px){.service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.library-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.library-tools .full{grid-column:1/-1}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.settings-row select{max-width:190px}
+body[data-theme="dark"]{--bg:#101a22;--card:#182630;--muted:#a9bac5;--line:#30434f;color:#edf4f7}
+body[data-theme="dark"] .card,body[data-theme="dark"] .service-card{background:var(--card);color:#edf4f7}
+body[data-theme="dark"] input,body[data-theme="dark"] select{background:#223541;color:#edf4f7;border-color:#405663}
+body[data-theme="dark"] nav button{background:#223541;color:#edf4f7;border-color:#405663}
+body[data-theme="dark"] nav button.active{background:#176b87;color:white}
+body[data-theme="dark"] .metric{background:#223541}
+body[data-theme="dark"] .metric strong,body[data-theme="dark"] h2{color:#d9edf5}
+body[data-theme="dark"] .service-art{background:linear-gradient(135deg,#263c49,#1c303b)}
+@media(max-width:430px){.library-tools{grid-template-columns:1fr}.library-tools .full{grid-column:auto}.settings-row{align-items:flex-start;flex-direction:column}.settings-row select{max-width:none}}
+@media print{header,nav,#calc,#materials,#projects,#settings,#help,#serviceCards,#tradeCalculator,#tradeInvoices,#tradeExport,.actions{display:none!important}#services{display:block!important}.card{box-shadow:none;border:0}body{background:#fff}}
+
 </style>
 </head>
 <body>
-<header><h1>BA13 PRO DZ</h1><p>حاسبة ومسيّر مشاريع البلاكو — الجزائر</p></header>
+<header><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h1>BA13 PRO DZ</h1><p>حاسبة جميع تخصصات البناء — الجزائر</p></div><label style="color:white;min-width:115px">اللغة / Langue / Language<select id="languageSelect" aria-label="Language" style="margin-top:5px"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></label></div></header>
 <main>
 <nav>
-<button class="active" data-tab="calc">الحساب</button><button data-tab="materials">المواد</button><button data-tab="projects">مشاريعي</button><button data-tab="help">مساعدة</button>
+<button class="active" data-tab="calc">BA13</button><button data-tab="services">مكتبة الأعمال</button><button data-tab="materials">المواد</button><button data-tab="projects">مشاريعي</button><button data-tab="settings">الإعدادات</button><button data-tab="help">مساعدة</button>
 </nav>
 <section id="calc">
 <div class="card">
@@ -53,7 +77,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 5px;
 <div><label>المساحة (م²)</label><input id="area" type="number" min="0" step=".1" value="50"></div>
 <div><label>سعر المواد للمتر (دج)</label><input id="matRate" type="number" min="0" value="1800"></div>
 <div><label>سعر اليد العاملة للمتر (دج)</label><input id="laborRate" type="number" min="0" value="800"></div>
-<div><label>نسبة الهدر (%)</label><input id="waste" type="number" min="0" max="100" value="10"></div>
+
 <div><label>ربح إضافي (%)</label><input id="profit" type="number" min="0" value="0"></div>
 <div><label>طول الغرفة (م)</label><input id="roomL" type="number" min="0" step=".1" value="5"></div>
 <div><label>عرض الغرفة (م)</label><input id="roomW" type="number" min="0" step=".1" value="4"></div>
@@ -73,13 +97,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 5px;
 <div><label>عرض المستطيل (م)</label><input id="rectW" type="number" min="0" step=".1" value="2"></div>
 <div><label>عدد المربعات</label><input id="squareCount" type="number" min="0" value="0"></div>
 <div><label>طول ضلع المربع (م)</label><input id="squareSide" type="number" min="0" step=".1" value="1"></div>
-<div><label>هامش زيادة للـ LED (%)</label><input id="ledWaste" type="number" min="0" value="5"></div>
+
 <div class="full"><label>سعر متر LED (دج) — اختياري</label><input id="ledRate" type="number" min="0" value="0"></div>
 </div>
 <div class="grid" style="margin-top:12px">
 <div class="metric"><small>محيط المستطيلات</small><strong id="rectPerim">0 م</strong></div>
 <div class="metric"><small>محيط المربعات</small><strong id="squarePerim">0 م</strong></div>
-<div class="metric"><small>إجمالي LED مع الهدر</small><strong id="ledLength">0 م</strong></div>
+<div class="metric"><small>إجمالي طول LED الصافي</small><strong id="ledLength">0 م</strong></div>
 <div class="metric"><small>تكلفة LED التقديرية</small><strong id="ledCost">0 دج</strong></div>
 </div>
 </div>
@@ -98,7 +122,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 5px;
 <div class="card">
 <h2>ملخص التكلفة</h2>
 <div class="grid">
-<div class="metric"><small>تكلفة المواد مع الهدر</small><strong id="materialsCost">0 دج</strong></div>
+<div class="metric"><small>تكلفة المواد</small><strong id="materialsCost">0 دج</strong></div>
 <div class="metric"><small>اليد العاملة</small><strong id="laborCost">0 دج</strong></div>
 <div class="metric"><small>الربح الإضافي</small><strong id="profitCost">0 دج</strong></div>
 <div class="metric"><small>المساحة</small><strong id="areaOut">0 م²</strong></div>
@@ -120,6 +144,61 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 5px;
 <p class="note">الحساب يفترض أن خطوط F47 تمتد بطول الغرفة وتتوزع على عرضها. عدد التعليقات محسوب حسب المسافة التي تدخلها. لا يشمل وصلات أو فتحات أو تفاصيل الديكور. راجع المخطط والمواصفات المعتمدة قبل الشراء.</p>
 </div>
 </section>
+
+<section id="services" class="hidden">
+  <div class="card">
+    <h2>مكتبة الأعمال</h2>
+    <p class="note">فهرس تخصصات البناء والتشطيب. ابحث عن العمل أو اختر تصنيفاً، ثم اضغط على التخصص لفتح حاسبته.</p>
+    <div class="library-tools">
+      <div class="full"><label for="serviceSearch">البحث في المكتبة</label><input id="serviceSearch" type="search" placeholder="ابحث عن تخصص مثل الكهرباء أو البلاكو"></div>
+      <div class="full"><label for="serviceCategory">تصنيف الأعمال</label><select id="serviceCategory"><option value="all">كل الأعمال</option><option value="structure">الهيكل والأساسات</option><option value="finishing">التشطيبات والديكور</option><option value="installations">التجهيزات والشبكات</option></select></div>
+    </div>
+    <div id="serviceCards" class="service-grid"></div>
+  </div>
+  <div class="card" id="tradeCalculator">
+    <h2 id="tradeTitle">حاسبة الأشغال</h2>
+    <p class="note" id="tradeHint">اختر خدمة من القائمة أعلاه.</p>
+    <div class="grid">
+      <div class="full"><label>اسم الزبون / المشروع</label><input id="tradeClient" placeholder="اسم الزبون أو المشروع"></div>
+      <div><label>نوع الحساب</label><select id="tradeMeasure"><option value="area">المساحة (م²)</option><option value="length">الطول (م ط)</option><option value="volume">الحجم (م³)</option><option value="count">العدد (وحدة)</option></select></div>
+      <div><label>الكمية</label><input id="tradeQty" type="number" min="0" step="0.01" value="10"></div>
+      <div><label>الطول (م)</label><input id="tradeL" type="number" min="0" step="0.01" value="5"></div>
+      <div><label>العرض (م)</label><input id="tradeW" type="number" min="0" step="0.01" value="2"></div>
+      <div><label>الارتفاع / السماكة (م)</label><input id="tradeH" type="number" min="0" step="0.01" value="1"></div>
+      <div><label>سعر المواد للوحدة (دج)</label><input id="tradeMaterialRate" type="number" min="0" value="0"></div>
+      <div><label>أجرة العمل للوحدة (دج)</label><input id="tradeLaborRate" type="number" min="0" value="0"></div>
+      <div><label>مصاريف أخرى (دج)</label><input id="tradeExpenses" type="number" min="0" value="0"></div>
+      <div><label>الربح (%)</label><input id="tradeProfitRate" type="number" min="0" value="15"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="tradeCalc">احسب التكلفة</button>
+      <button class="btn secondary" id="tradeReset">مسح الحقول</button>
+    </div>
+  </div>
+  <div class="card hidden" id="tradeResult">
+    <h2>نتيجة الحساب وعرض السعر</h2>
+    <div class="grid">
+      <div class="metric"><small>الكمية المحسوبة</small><strong id="tradeOutQty">0</strong></div>
+      <div class="metric"><small>تكلفة المواد</small><strong id="tradeOutMaterials">0 دج</strong></div>
+      <div class="metric"><small>أجرة العمال</small><strong id="tradeOutLabor">0 دج</strong></div>
+      <div class="metric"><small>المصاريف الأخرى</small><strong id="tradeOutExpenses">0 دج</strong></div>
+      <div class="metric"><small>الربح</small><strong id="tradeOutProfit">0 دج</strong></div>
+      <div class="metric"><small>التكلفة قبل الربح</small><strong id="tradeOutCost">0 دج</strong></div>
+    </div>
+    <h3>السعر النهائي للزبون</h3><div class="total" id="tradeOutTotal">0 دج</div>
+    <div class="actions">
+      <button class="btn green" id="tradeSave">حفظ الفاتورة</button>
+      <button class="btn secondary" id="tradePrint">طباعة / PDF</button>
+    </div>
+    <p class="note">يمكن اختيار «حفظ PDF» من نافذة الطباعة في الهاتف أو المتصفح.</p>
+  </div>
+  <div class="card">
+    <h2>الفواتير والمشاريع المحفوظة</h2>
+    <div id="tradeInvoices">لا توجد فواتير محفوظة بعد.</div>
+    <button class="btn secondary" id="tradeExport">تصدير الفواتير</button>
+  </div>
+</section>
+
 <section id="materials" class="hidden">
 <div class="card">
 <h2>دفتر أسعار المواد</h2><p class="note">أدخل أسعار القطع والمواد عندك بالدينار. تُحفظ على هذا الجهاز.</p>
@@ -129,7 +208,23 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 5px;
 <div class="card"><h2>قائمة المواد المعتادة</h2><div id="materialList"></div></div>
 </section>
 <section id="projects" class="hidden"><div class="card"><h2>المشاريع المحفوظة</h2><div id="projectList">لا توجد مشاريع محفوظة بعد.</div><button class="btn secondary" id="export">تصدير نسخة احتياطية</button></div></section>
-<section id="help" class="hidden"><div class="card"><h2>طريقة الاستعمال</h2><p>1. أدخل اسم المشروع ونوع الأشغال والمساحة.</p><p>2. أدخل سعر المواد للمتر حسب نظامك وأسعار الموردين.</p><p>3. أدخل اليد العاملة والهدر والربح، ثم اضغط احسب.</p><p>4. احفظ المشروع أو انسخ عرض السعر وأرسله للزبون.</p><hr><h3>مهم قبل اعتماد كشف الكميات</h3><p class="note">حساب عدد Fourrure F47 وRails وMontants وSuspentes يتطلب معرفة النظام والمسافات بين القطع وأبعاد الغرفة والفتحات. هذه النسخة الأولى لا تفترض هذه القياسات حتى لا تعطيك كميات غير صحيحة.</p></div></section>
+<section id="settings" class="hidden">
+  <div class="card">
+    <h2>إعدادات التطبيق</h2>
+    <div class="settings-row"><div><b>لغة التطبيق</b><p class="note">تغيير لغة جميع أقسام التطبيق.</p></div><select id="settingsLanguage"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div>
+    <div class="settings-row"><div><b>المظهر</b><p class="note">اختر الوضع الفاتح أو الليلي.</p></div><select id="themeSelect"><option value="light">نهاري</option><option value="dark">ليلي</option></select></div>
+    <div class="settings-row"><div><b>العملة</b><p class="note">العملة المعتمدة في الحسابات والأسعار.</p></div><strong>الدينار الجزائري (DZD)</strong></div>
+  </div>
+  <div class="card">
+    <h2>النسخ الاحتياطي واسترجاع البيانات</h2>
+    <p class="note">احتفظ بنسخة من مشاريعك وفواتيرك وأسعار المواد وإعداداتك، ويمكنك استرجاعها لاحقاً على هذا الجهاز.</p>
+    <button class="btn secondary" id="settingsExport">تصدير نسخة احتياطية كاملة</button>
+    <label for="backupImport" style="margin-top:14px">استرجاع نسخة احتياطية (JSON)</label><input id="backupImport" type="file" accept=".json,application/json">
+    <p class="note" id="backupStatus" aria-live="polite"></p>
+  </div>
+  <div class="card"><h2>حول التطبيق</h2><p><b>BA13 PRO DZ</b></p><p class="note">حاسبة ومكتبة أعمال البناء والتشطيب — الجزائر.</p></div>
+</section>
+<section id="help" class="hidden"><div class="card"><h2>طريقة الاستعمال</h2><p>1. أدخل اسم المشروع ونوع الأشغال والمساحة.</p><p>2. أدخل سعر المواد للمتر حسب نظامك وأسعار الموردين.</p><p>3. أدخل اليد العاملة والربح، ثم اضغط احسب.</p><p>4. احفظ المشروع أو انسخ عرض السعر وأرسله للزبون.</p><hr><h3>مهم قبل اعتماد كشف الكميات</h3><p class="note">حساب عدد Fourrure F47 وRails وMontants وSuspentes يتطلب معرفة النظام والمسافات بين القطع وأبعاد الغرفة والفتحات. هذه النسخة الأولى لا تفترض هذه القياسات حتى لا تعطيك كميات غير صحيحة.</p></div></section>
 </main>
 <script>
 const $=id=>document.getElementById(id), money=n=>Math.round(n).toLocaleString('fr-FR')+' دج';
@@ -138,7 +233,7 @@ const mats=[["لوح BA13","board"],["Fourrure F47","f47"],["Rail / Cornière","
 const defaults={board:0,f47:0,rail:0,stud:0,hanger:0,splice:0,screws:0,tape:0,putty:0,insulation:0};
 function prices(){return JSON.parse(localStorage.getItem('ba13prices')||JSON.stringify(defaults))}
 function renderPrices(){let p=prices();$('priceFields').innerHTML=mats.map(([name,key])=>`<div><label>${name} — دج</label><input type="number" min="0" data-price="${key}" value="${p[key]||0}"></div>`).join('');$('materialList').innerHTML=mats.map(([n,k])=>`<p>${n}: <b>${money(p[k]||0)}</b></p>`).join('')}
-function calc(){let a=+ $('area').value||0,m=+$('matRate').value||0,l=+$('laborRate').value||0,w=+$('waste').value||0,p=+$('profit').value||0;let mc=a*m*(1+w/100),lc=a*l,pc=(mc+lc)*p/100;let L=+$('roomL').value||0,W=+$('roomW').value||0,fs=+$('f47space').value||0,hs=+$('hangspace').value||0,bL=+$('boardL').value||0,bW=+$('boardW').value||0;let lines=(W>0&&fs>0)?Math.ceil(W/(fs/100))+1:0, fLen=lines*L, hangers=(L>0&&hs>0&&lines>0)?lines*(Math.ceil(L/(hs/100))+1):0, perimeter=2*(L+W), boards=(bL>0&&bW>0)?Math.ceil((L*W)/(bL*bW)):0;let rc=+$('rectCount').value||0,rL=+$('rectL').value||0,rW=+$('rectW').value||0,sc=+$('squareCount').value||0,ss=+$('squareSide').value||0,lw=+$('ledWaste').value||0,lr=+$('ledRate').value||0;let rp=rc*2*(rL+rW),sp=sc*4*ss,led=(rp+sp)*(1+lw/100),ledc=led*lr;last={client:$('client').value||'مشروع بلاكو',kind:$('kind').selectedOptions[0].text,area:a,materials:mc,labor:lc,profit:pc,total:mc+lc+pc, f47Lines:lines,f47Length:fLen,hangers:hangers,perimeter:perimeter,boards:boards,rectPerimeter:rp,squarePerimeter:sp,ledLength:led,ledCost:ledc};$('rectPerim').textContent=rp.toFixed(1)+' م';$('squarePerim').textContent=sp.toFixed(1)+' م';$('ledLength').textContent=led.toFixed(1)+' م';$('ledCost').textContent=money(ledc);$('materialsCost').textContent=money(mc);$('laborCost').textContent=money(lc);$('profitCost').textContent=money(pc);$('areaOut').textContent=a+' م²';$('grandTotal').textContent=money(last.total);$('f47count').textContent=lines+' خط';$('f47length').textContent=fLen.toFixed(1)+' م';$('hangcount').textContent=hangers+' حبة';$('railLength').textContent=perimeter.toFixed(1)+' م';$('boardCount').textContent=boards+' لوح';$('geoArea').textContent=(L*W).toFixed(2)+' م²';renderPlan()}
+function calc(){let a=+ $('area').value||0,m=+$('matRate').value||0,l=+$('laborRate').value||0,p=+$('profit').value||0;let mc=a*m,lc=a*l,pc=(mc+lc)*p/100;let L=+$('roomL').value||0,W=+$('roomW').value||0,fs=+$('f47space').value||0,hs=+$('hangspace').value||0,bL=+$('boardL').value||0,bW=+$('boardW').value||0;let lines=(W>0&&fs>0)?Math.ceil(W/(fs/100))+1:0, fLen=lines*L, hangers=(L>0&&hs>0&&lines>0)?lines*(Math.ceil(L/(hs/100))+1):0, perimeter=2*(L+W), boards=(bL>0&&bW>0)?Math.ceil((L*W)/(bL*bW)):0;let rc=+$('rectCount').value||0,rL=+$('rectL').value||0,rW=+$('rectW').value||0,sc=+$('squareCount').value||0,ss=+$('squareSide').value||0,lr=+$('ledRate').value||0;let rp=rc*2*(rL+rW),sp=sc*4*ss,led=rp+sp,ledc=led*lr;last={client:$('client').value||'مشروع بلاكو',kind:$('kind').selectedOptions[0].text,area:a,materials:mc,labor:lc,profit:pc,total:mc+lc+pc, f47Lines:lines,f47Length:fLen,hangers:hangers,perimeter:perimeter,boards:boards,rectPerimeter:rp,squarePerimeter:sp,ledLength:led,ledCost:ledc};$('rectPerim').textContent=rp.toFixed(1)+' م';$('squarePerim').textContent=sp.toFixed(1)+' م';$('ledLength').textContent=led.toFixed(1)+' م';$('ledCost').textContent=money(ledc);$('materialsCost').textContent=money(mc);$('laborCost').textContent=money(lc);$('profitCost').textContent=money(pc);$('areaOut').textContent=a+' م²';$('grandTotal').textContent=money(last.total);$('f47count').textContent=lines+' خط';$('f47length').textContent=fLen.toFixed(1)+' م';$('hangcount').textContent=hangers+' حبة';$('railLength').textContent=perimeter.toFixed(1)+' م';$('boardCount').textContent=boards+' لوح';$('geoArea').textContent=(L*W).toFixed(2)+' م²';renderPlan()}
 
 
 function render3D(){
@@ -189,12 +284,104 @@ function renderPlan(){
 
 $('calculate').onclick=calc;
 $('save').onclick=()=>{calc();let arr=JSON.parse(localStorage.getItem('ba13projects')||'[]');arr.unshift({...last,date:new Date().toLocaleDateString('fr-DZ')});localStorage.setItem('ba13projects',JSON.stringify(arr));renderProjects();alert('تم حفظ المشروع على هذا الجهاز')};
-$('share').onclick=()=>{calc();let s=`عرض سعر — BA13 PRO DZ\nالمشروع: ${last.client}\nالأشغال: ${last.kind}\nالمساحة: ${last.area} م²\nالمواد: ${money(last.materials)}\nاليد العاملة: ${money(last.labor)}\nالربح: ${money(last.profit)}\nالمجموع: ${money(last.total)}\n\nكشف سقف F47 التقديري:\nخطوط F47: ${last.f47Lines}\nطول F47: ${last.f47Length.toFixed(1)} م\nSuspentes: ${last.hangers}\nRail محيطي: ${last.perimeter.toFixed(1)} م\nألواح BA13: ${last.boards}\nمحيط المستطيلات: ${last.rectPerimeter.toFixed(1)} م\nمحيط المربعات: ${last.squarePerimeter.toFixed(1)} م\nLED مع الهدر: ${last.ledLength.toFixed(1)} م\nتكلفة LED: ${money(last.ledCost)}`;navigator.clipboard?.writeText(s).then(()=>alert('تم نسخ عرض السعر')).catch(()=>alert(s))};
+$('share').onclick=()=>{calc();let s=`عرض سعر — BA13 PRO DZ\nالمشروع: ${last.client}\nالأشغال: ${last.kind}\nالمساحة: ${last.area} م²\nالمواد: ${money(last.materials)}\nاليد العاملة: ${money(last.labor)}\nالربح: ${money(last.profit)}\nالمجموع: ${money(last.total)}\n\nكشف سقف F47 التقديري:\nخطوط F47: ${last.f47Lines}\nطول F47: ${last.f47Length.toFixed(1)} م\nSuspentes: ${last.hangers}\nRail محيطي: ${last.perimeter.toFixed(1)} م\nألواح BA13: ${last.boards}\nمحيط المستطيلات: ${last.rectPerimeter.toFixed(1)} م\nمحيط المربعات: ${last.squarePerimeter.toFixed(1)} م\nLED الصافي: ${last.ledLength.toFixed(1)} م\nتكلفة LED: ${money(last.ledCost)}`;navigator.clipboard?.writeText(s).then(()=>alert('تم نسخ عرض السعر')).catch(()=>alert(s))};
 $('savePrices').onclick=()=>{let p={};document.querySelectorAll('[data-price]').forEach(x=>p[x.dataset.price]=+x.value||0);localStorage.setItem('ba13prices',JSON.stringify(p));renderPrices();alert('تم حفظ الأسعار')};
 function renderProjects(){let a=JSON.parse(localStorage.getItem('ba13projects')||'[]');$('projectList').innerHTML=a.length?a.map(x=>`<div class="project"><b>${x.client}</b><p>${x.kind} — ${x.area} م²</p><b>${money(x.total)}</b><small> — ${x.date}</small></div>`).join(''):'لا توجد مشاريع محفوظة بعد.'}
-$('export').onclick=()=>{let blob=new Blob([JSON.stringify({projects:JSON.parse(localStorage.getItem('ba13projects')||'[]'),prices:prices()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='BA13-PRO-DZ-backup.json';a.click();URL.revokeObjectURL(a.href)};
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['calc','materials','projects','help'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab));if(b.dataset.tab==='projects')renderProjects()});
-renderPrices();renderProjects();document.querySelectorAll('#calc input, #calc select').forEach(x=>x.addEventListener('input',()=>calc()));$('spotCount').addEventListener('input',render3D);$('ledColor').addEventListener('change',render3D);$('showLed3d').addEventListener('change',render3D);calc();
+function exportBackup(){const backup={app:'BA13-PRO-DZ',version:2,createdAt:new Date().toISOString(),projects:JSON.parse(localStorage.getItem('ba13projects')||'[]'),invoices:JSON.parse(localStorage.getItem('ba13Invoices')||'[]'),prices:prices(),settings:JSON.parse(localStorage.getItem('ba13settings')||'{}'),language:localStorage.getItem('ba13language')||'ar'};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='BA13-PRO-DZ-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('export').onclick=exportBackup;
+$('settingsExport').onclick=exportBackup;
+function applyTheme(theme){const value=theme==='dark'?'dark':'light';document.body.dataset.theme=value;$('themeSelect').value=value;const settings=JSON.parse(localStorage.getItem('ba13settings')||'{}');settings.theme=value;localStorage.setItem('ba13settings',JSON.stringify(settings))}
+$('themeSelect').addEventListener('change',e=>applyTheme(e.target.value));
+$('settingsLanguage').addEventListener('change',e=>{$('languageSelect').value=e.target.value;renderPrices();renderProjects();renderTradeCards();renderTradeInvoices();applyLanguage(e.target.value);refreshTradeHeading()});
+$('backupImport').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||data.app!=='BA13-PRO-DZ')throw new Error('ملف النسخة غير صالح');if(!confirm('سيتم استبدال المشاريع والفواتير والأسعار والإعدادات الحالية بمحتويات النسخة. هل تريد المتابعة؟'))return;localStorage.setItem('ba13projects',JSON.stringify(Array.isArray(data.projects)?data.projects:[]));localStorage.setItem('ba13Invoices',JSON.stringify(Array.isArray(data.invoices)?data.invoices:[]));if(data.prices&&typeof data.prices==='object')localStorage.setItem('ba13prices',JSON.stringify(data.prices));if(data.settings&&typeof data.settings==='object')localStorage.setItem('ba13settings',JSON.stringify(data.settings));renderPrices();renderProjects();renderTradeInvoices();if(data.language)applyLanguage(data.language);applyTheme(data.settings?.theme||'light');$('backupStatus').textContent='تم استرجاع النسخة الاحتياطية بنجاح.';}catch(err){$('backupStatus').textContent='تعذر استرجاع النسخة: تأكد من اختيار ملف BA13 PRO DZ الصحيح.';}finally{e.target.value=''}});
+const tradeServices=[
+ ['الحفر والردم','🚜','حفر الخنادق والحفر العام','volume'],
+ ['الأساسات والخرسانة','🏗️','قواعد، خرسانة عادية ومسلحة','volume'],
+ ['الحديد والتسليح','🔩','حساب كميات الحديد حسب المخطط','count'],
+ ['البناء بالطوب والحجر','🧱','جدران الطوب والقواطع','area'],
+ ['الأعمدة والجسور والسلالم','🏢','أشغال الخرسانة المسلحة','volume'],
+ ['البلاكو BA13 والأسقف','🏠','أسقف، قواطع، تكسية وديكور','area'],
+ ['التلييس واللياسة','🪣','لياسة داخلية وخارجية','area'],
+ ['الجبس والديكور','✨','جبس تقليدي وديكور','area'],
+ ['العزل المائي والحراري','🛡️','عزل الأسطح والجدران','area'],
+ ['السيراميك والرخام','◻️','تبليط الأرضيات والجدران','area'],
+ ['الطلاء والدهان','🖌️','معجون، أساس وطلاء','area'],
+ ['الكهرباء والإنارة','💡','أسلاك، نقاط كهرباء وإنارة','count'],
+ ['السباكة والصرف الصحي','🚿','أنابيب، تجهيزات وصرف','length'],
+ ['الأبواب والنوافذ والألمنيوم','🚪','نجارة وألمنيوم وزجاج','count'],
+ ['الواجهات الخارجية','🏘️','كسوة وطلاء الواجهات','area'],
+ ['التدفئة والتكييف','❄️','تركيب وتجهيزات التدفئة والتكييف','count']
+];
+let selectedTrade=tradeServices[0], tradeLast=null;
+const tradeCategory=i=>i<=4?'structure':([5,6,7,8,9,10,14].includes(i)?'finishing':'installations');
+function renderTradeCards(){
+ const box=$('serviceCards');if(!box)return;
+ const query=($('serviceSearch')?.value||'').trim().toLocaleLowerCase();const category=$('serviceCategory')?.value||'all';
+ const matches=tradeServices.map((s,i)=>({s,i})).filter(({s,i})=>(category==='all'||tradeCategory(i)===category)&&(!query||`${s[0]} ${s[2]}`.toLocaleLowerCase().includes(query)));
+ box.innerHTML=matches.length?matches.map(({s,i})=>`<button class="service-card ${selectedTrade===s?'active':''}" data-trade="${i}"><div class="service-art"><img src='services/${String(i+1).padStart(2,"0")}.svg' alt="${s[0]}" loading="lazy"></div><b>${s[0]}</b><small>${s[2]}</small></button>`).join(''):'<p class="note">لا توجد نتائج. جرّب كلمة بحث أخرى أو اختر كل الأعمال.</p>';
+ box.querySelectorAll('[data-trade]').forEach(btn=>btn.onclick=()=>selectTrade(+btn.dataset.trade));
+ if(typeof applyLanguage==='function' && typeof currentLanguage!=='undefined')applyLanguage(currentLanguage);
+}
+$('serviceSearch').addEventListener('input',renderTradeCards);$('serviceCategory').addEventListener('change',renderTradeCards);
+function refreshTradeHeading(){const dict=translations[currentLanguage]||{};$('tradeTitle').textContent=dict[selectedTrade[0]]||selectedTrade[0];$('tradeHint').textContent=dict[selectedTrade[2]]||selectedTrade[2];}
+function selectTrade(i){
+ selectedTrade=tradeServices[i];
+ renderTradeCards();
+ refreshTradeHeading();
+ $('tradeMeasure').value=selectedTrade[3];
+ $('tradeResult').classList.add('hidden');
+ $('tradeCalculator').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function tradeCalculate(){
+ const mode=$('tradeMeasure').value;
+ let qty=+$('tradeQty').value||0;
+ const L=+$('tradeL').value||0,W=+$('tradeW').value||0,H=+$('tradeH').value||0;
+ if(mode==='area' && L>0 && W>0) qty=L*W;
+ if(mode==='volume' && L>0 && W>0 && H>0) qty=L*W*H;
+ if(mode==='length' && L>0) qty=L;
+ if(qty<=0){alert('أدخل كمية أو قياسات صحيحة أكبر من صفر.');return null;}
+ const mr=+$('tradeMaterialRate').value||0, lr=+$('tradeLaborRate').value||0;
+ const expenses=+$('tradeExpenses').value||0, pr=+$('tradeProfitRate').value||0;
+ const materials=qty*mr, labor=qty*lr, cost=materials+labor+expenses, profit=cost*pr/100, total=cost+profit;
+ tradeLast={client:$('tradeClient').value||'زبون',service:selectedTrade[0],measure:mode,quantity:qty,materials,labor,expenses,cost,profit,total,date:new Date().toLocaleDateString('fr-DZ')};
+ $('tradeOutQty').textContent=qty.toLocaleString('fr-DZ',{maximumFractionDigits:2})+' '+({area:'م²',volume:'م³',length:'م ط',count:'وحدة'}[mode]);
+ $('tradeOutMaterials').textContent=money(materials);$('tradeOutLabor').textContent=money(labor);
+ $('tradeOutExpenses').textContent=money(expenses);$('tradeOutProfit').textContent=money(profit);
+ $('tradeOutCost').textContent=money(cost);$('tradeOutTotal').textContent=money(total);
+ $('tradeResult').classList.remove('hidden');
+ return tradeLast;
+}
+function renderTradeInvoices(){
+ const a=JSON.parse(localStorage.getItem('ba13Invoices')||'[]');
+ $('tradeInvoices').innerHTML=a.length?a.map((x,i)=>`<div class="invoice"><b>${x.service}</b><p>${x.client} — ${x.date}</p><b>${money(x.total)}</b></div>`).join(''):'لا توجد فواتير محفوظة بعد.';
+}
+$('tradeCalc').onclick=tradeCalculate;
+$('tradeReset').onclick=()=>{['tradeClient','tradeQty','tradeL','tradeW','tradeH','tradeMaterialRate','tradeLaborRate','tradeExpenses'].forEach(id=>$(id).value='');$('tradeProfitRate').value=15;$('tradeResult').classList.add('hidden')};
+$('tradeSave').onclick=()=>{if(!tradeCalculate())return;let a=JSON.parse(localStorage.getItem('ba13Invoices')||'[]');a.unshift(tradeLast);localStorage.setItem('ba13Invoices',JSON.stringify(a));renderTradeInvoices();alert('تم حفظ الفاتورة على هذا الجهاز')};
+$('tradePrint').onclick=()=>{if(!tradeCalculate())return;const x=tradeLast;const w=window.open('','_blank');if(!w){alert('اسمح بفتح نافذة الطباعة ثم أعد المحاولة');return;}w.document.write(`<html lang="ar" dir="rtl"><meta charset="utf-8"><title>فاتورة BA13 PRO DZ</title><style>body{font-family:Arial;padding:28px;color:#172b3a}h1{color:#12304a}table{width:100%;border-collapse:collapse;margin-top:20px}td{padding:12px;border-bottom:1px solid #ddd}.total{font-size:24px;font-weight:bold;margin-top:24px}</style><h1>BA13 PRO DZ</h1><h2>فاتورة / عرض سعر</h2><p>الزبون: ${x.client}</p><p>الخدمة: ${x.service}</p><p>التاريخ: ${x.date}</p><table><tr><td>الكمية</td><td>${x.quantity.toFixed(2)} (${x.measure})</td></tr><tr><td>المواد</td><td>${money(x.materials)}</td></tr><tr><td>اليد العاملة</td><td>${money(x.labor)}</td></tr><tr><td>مصاريف أخرى</td><td>${money(x.expenses)}</td></tr><tr><td>الربح</td><td>${money(x.profit)}</td></tr></table><div class="total">المجموع: ${money(x.total)}</div><p>شكراً لثقتكم</p><script>window.onload=()=>window.print()<\/script></html>`);w.document.close()};
+$('tradeExport').onclick=()=>{const blob=new Blob([JSON.stringify(JSON.parse(localStorage.getItem('ba13Invoices')||'[]'),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='BA13-PRO-DZ-invoices.json';a.click();URL.revokeObjectURL(a.href)};
+
+// Multilingual interface: Arabic, French and English. Add translations to this table to extend it.
+const translations={
+fr:{'حاسبة جميع تخصصات البناء — الجزائر':'Calculateur de construction — Algérie','اللغة / Langue / Language':'Langue','جميع تخصصات البناء':'Tous les métiers du bâtiment','المواد':'Matériaux','مشاريعي':'Mes projets','مساعدة':'Aide','معلومات المشروع':'Informations du projet','اسم الزبون / المشروع':'Nom du client / projet','مثال: سقف منزل السيد أحمد':'Ex. : plafond de M. Ahmed','نوع الأشغال':'Type de travaux','سقف مستعار':'Faux plafond','تكسية جدار':'Habillage mural','قاطع / Cloison':'Cloison','ديكور جبس':'Décoration en plâtre','المساحة (م²)':'Surface (m²)','سعر المواد للمتر (دج)':'Prix des matériaux / m² (DZD)','سعر اليد العاملة للمتر (دج)':'Main-d’œuvre / m² (DZD)','ربح إضافي (%)':'Marge supplémentaire (%)','طول الغرفة (م)':'Longueur de la pièce (m)','عرض الغرفة (م)':'Largeur de la pièce (m)','مسافة F47 بين الخطوط (سم)':'Entraxe F47 (cm)','مسافة Suspente على الخط (سم)':'Entraxe des suspentes (cm)','طول لوح BA13 (م)':'Longueur de plaque BA13 (m)','عرض لوح BA13 (م)':'Largeur de plaque BA13 (m)','احسب المشروع':'Calculer le projet','ديكور السقف: مربعات ومستطيلات وLED':'Décoration du plafond : formes et LED','أدخل عدد الأشكال وأبعادها. الحساب يعطي أطوال المحيطات التقديرية للبروفيل/الديكور وشريط LED.':'Saisissez le nombre et les dimensions des formes. Le calcul estime les périmètres et la longueur LED.','عدد المستطيلات':'Nombre de rectangles','طول المستطيل (م)':'Longueur du rectangle (m)','عرض المستطيل (م)':'Largeur du rectangle (m)','عدد المربعات':'Nombre de carrés','طول ضلع المربع (م)':'Côté du carré (m)','سعر متر LED (دج) — اختياري':'Prix du mètre LED (DZD) — facultatif','محيط المستطيلات':'Périmètre des rectangles','محيط المربعات':'Périmètre des carrés','إجمالي طول LED الصافي':'Longueur nette totale LED','تكلفة LED التقديرية':'Coût estimé du LED','مخطط السقف التفاعلي':'Plan interactif du plafond','يتحدث الرسم عند تغيير أبعاد الغرفة ومسافات F47 والديكور. الرسم توضيحي وليس مخطط تنفيذ هندسي.':'Le dessin se met à jour selon les dimensions, entraxes F47 et décor. Schéma indicatif, non contractuel.','معاينة السقف ثلاثية الأبعاد':'Aperçu 3D du plafond','معاينة منظور ثلاثية الأبعاد مبسطة تساعدك تتخيل توزيع الديكور والإنارة. ليست نموذج CAD ولا مخطط تنفيذ.':'Aperçu 3D simplifié pour visualiser le décor et l’éclairage. Ce n’est ni un modèle CAO ni un plan d’exécution.','عدد السبوتات':'Nombre de spots','لون إضاءة LED':'Couleur du LED','أخضر':'Vert','أصفر دافئ':'Jaune chaud','أزرق':'Bleu','أبيض':'Blanc','إظهار شريط LED':'Afficher le ruban LED','ملخص التكلفة':'Résumé des coûts','تكلفة المواد':'Coût des matériaux','اليد العاملة':'Main-d’œuvre','الربح الإضافي':'Marge supplémentaire','المساحة':'Surface','السعر المقترح للزبون':'Prix proposé au client','حفظ المشروع':'Enregistrer le projet','نسخ عرض السعر':'Copier le devis','تنبيه: سعر المواد للمتر هو قيمة تدخلها أنت حسب أسعار السوق ونظام التركيب. النتائج تقديرية وليست كشف كميات هندسي.':'Remarque : saisissez vos prix réels. Les résultats sont estimatifs et ne constituent pas un métré certifié.','كشف كميات السقف F47 (تقديري)':'Quantités estimées du plafond F47','عدد خطوط F47':'Nombre de lignes F47','إجمالي طول F47':'Longueur totale F47','عدد Suspentes':'Nombre de suspentes','Rails محيطية':'Rails périphériques','ألواح BA13':'Plaques BA13','المساحة حسب الأبعاد':'Surface selon dimensions','جميع تخصصات البناء':'Tous les métiers du bâtiment','اختر التخصص لفتح حاسبة الكميات والتكلفة. الحسابات تعتمد الكميات الصافية فقط دون أي نسبة هدر.':'Choisissez un métier pour calculer quantités et coûts. Les calculs sont nets, sans marge de perte.','اختر خدمة من القائمة أعلاه.':'Choisissez un service ci-dessus.','اسم الزبون أو المشروع':'Nom du client ou projet','نوع الحساب':'Type de calcul','الكمية':'Quantité','الطول (م)':'Longueur (m)','العرض (م)':'Largeur (m)','الارتفاع / السماكة (م)':'Hauteur / épaisseur (m)','سعر المواد للوحدة (دج)':'Matériaux par unité (DZD)','أجرة العمل للوحدة (دج)':'Main-d’œuvre par unité (DZD)','مصاريف أخرى (دج)':'Autres frais (DZD)','الربح (%)':'Marge (%)','احسب التكلفة':'Calculer le coût','مسح الحقول':'Effacer les champs','نتيجة الحساب وعرض السعر':'Résultat et devis','الكمية المحسوبة':'Quantité calculée','تكلفة المواد':'Coût des matériaux','أجرة العمال':'Main-d’œuvre','المصاريف الأخرى':'Autres frais','الربح':'Marge','التكلفة قبل الربح':'Coût avant marge','السعر النهائي للزبون':'Prix final client','حفظ الفاتورة':'Enregistrer la facture','طباعة / PDF':'Imprimer / PDF','الفواتير والمشاريع المحفوظة':'Factures et projets enregistrés','لا توجد فواتير محفوظة بعد.':'Aucune facture enregistrée.','تصدير الفواتير':'Exporter les factures','دفتر أسعار المواد':'Carnet des prix des matériaux','أدخل أسعار القطع والمواد عندك بالدينار. تُحفظ على هذا الجهاز.':'Saisissez vos prix en dinars. Ils seront enregistrés sur cet appareil.','حفظ الأسعار':'Enregistrer les prix','قائمة المواد المعتادة':'Liste des matériaux courants','المشاريع المحفوظة':'Projets enregistrés','لا توجد مشاريع محفوظة بعد.':'Aucun projet enregistré.','تصدير نسخة احتياطية':'Exporter une sauvegarde','طريقة الاستعمال':'Mode d’emploi','مهم قبل اعتماد كشف الكميات':'Important avant validation du métré','مشروع بلاكو':'Projet BA13','تم حفظ المشروع على هذا الجهاز':'Projet enregistré sur cet appareil','تم نسخ عرض السعر':'Devis copié','تم حفظ الأسعار':'Prix enregistrés','تم حفظ الفاتورة على هذا الجهاز':'Facture enregistrée sur cet appareil','حفر الخنادق والحفر العام':'Tranchées et terrassement','قواعد، خرسانة عادية ومسلحة':'Fondations et béton armé','حساب كميات الحديد حسب المخطط':'Quantités d’acier selon plan','جدران الطوب والقواطع':'Murs en briques et cloisons','أشغال الخرسانة المسلحة':'Ouvrages en béton armé','أسقف، قواطع، تكسية وديكور':'Plafonds, cloisons, doublage et décor','لياسة داخلية وخارجية':'Enduits intérieurs et extérieurs','جبس تقليدي وديكور':'Plâtre traditionnel et décor','عزل الأسطح والجدران':'Étanchéité et isolation','تبليط الأرضيات والجدران':'Carrelage des sols et murs','معجون، أساس وطلاء':'Enduit, sous-couche et peinture','أسلاك، نقاط كهرباء وإنارة':'Câblage, prises et éclairage','أنابيب، تجهيزات وصرف':'Tuyauterie et évacuation','نجارة وألمنيوم وزجاج':'Menuiserie, aluminium et vitrage','كسوة وطلاء الواجهات':'Revêtement et peinture de façade','تركيب وتجهيزات التدفئة والتكييف':'Installation chauffage et climatisation'},
+en:{'حاسبة جميع تخصصات البناء — الجزائر':'Construction calculator — Algeria','اللغة / Langue / Language':'Language','جميع تخصصات البناء':'All construction trades','المواد':'Materials','مشاريعي':'My projects','مساعدة':'Help','معلومات المشروع':'Project information','اسم الزبون / المشروع':'Client / project name','مثال: سقف منزل السيد أحمد':'Example: Mr Ahmed’s house ceiling','نوع الأشغال':'Work type','سقف مستعار':'Suspended ceiling','تكسية جدار':'Wall cladding','قاطع / Cloison':'Partition','ديكور جبس':'Gypsum decoration','المساحة (م²)':'Area (m²)','سعر المواد للمتر (دج)':'Materials price per m² (DZD)','سعر اليد العاملة للمتر (دج)':'Labor price per m² (DZD)','ربح إضافي (%)':'Additional profit (%)','طول الغرفة (م)':'Room length (m)','عرض الغرفة (م)':'Room width (m)','مسافة F47 بين الخطوط (سم)':'F47 spacing (cm)','مسافة Suspente على الخط (سم)':'Suspente spacing (cm)','طول لوح BA13 (م)':'BA13 board length (m)','عرض لوح BA13 (م)':'BA13 board width (m)','احسب المشروع':'Calculate project','ديكور السقف: مربعات ومستطيلات وLED':'Ceiling decoration: shapes and LED','عدد المستطيلات':'Rectangle count','طول المستطيل (م)':'Rectangle length (m)','عرض المستطيل (م)':'Rectangle width (m)','عدد المربعات':'Square count','طول ضلع المربع (م)':'Square side (m)','سعر متر LED (دج) — اختياري':'LED price per meter (DZD) — optional','محيط المستطيلات':'Rectangle perimeter','محيط المربعات':'Square perimeter','إجمالي طول LED الصافي':'Total net LED length','تكلفة LED التقديرية':'Estimated LED cost','مخطط السقف التفاعلي':'Interactive ceiling plan','معاينة السقف ثلاثية الأبعاد':'3D ceiling preview','عدد السبوتات':'Number of spotlights','لون إضاءة LED':'LED light color','أخضر':'Green','أصفر دافئ':'Warm yellow','أزرق':'Blue','أبيض':'White','إظهار شريط LED':'Show LED strip','ملخص التكلفة':'Cost summary','تكلفة المواد':'Materials cost','اليد العاملة':'Labor','الربح الإضافي':'Additional profit','المساحة':'Area','السعر المقترح للزبون':'Suggested customer price','حفظ المشروع':'Save project','نسخ عرض السعر':'Copy quotation','كشف كميات السقف F47 (تقديري)':'Estimated F47 ceiling quantities','عدد خطوط F47':'Number of F47 lines','إجمالي طول F47':'Total F47 length','عدد Suspentes':'Number of suspentes','Rails محيطية':'Perimeter rails','ألواح BA13':'BA13 boards','المساحة حسب الأبعاد':'Area from dimensions','اختر خدمة من القائمة أعلاه.':'Choose a service above.','نوع الحساب':'Calculation type','الكمية':'Quantity','الطول (م)':'Length (m)','العرض (م)':'Width (m)','الارتفاع / السماكة (م)':'Height / thickness (m)','سعر المواد للوحدة (دج)':'Materials price per unit (DZD)','أجرة العمل للوحدة (دج)':'Labor per unit (DZD)','مصاريف أخرى (دج)':'Other expenses (DZD)','الربح (%)':'Profit (%)','احسب التكلفة':'Calculate cost','مسح الحقول':'Clear fields','نتيجة الحساب وعرض السعر':'Calculation result and quotation','الكمية المحسوبة':'Calculated quantity','أجرة العمال':'Labor cost','المصاريف الأخرى':'Other expenses','التكلفة قبل الربح':'Cost before profit','السعر النهائي للزبون':'Final customer price','حفظ الفاتورة':'Save invoice','طباعة / PDF':'Print / PDF','الفواتير والمشاريع المحفوظة':'Saved invoices and projects','لا توجد فواتير محفوظة بعد.':'No invoices saved yet.','تصدير الفواتير':'Export invoices','دفتر أسعار المواد':'Material price book','حفظ الأسعار':'Save prices','قائمة المواد المعتادة':'Common materials','المشاريع المحفوظة':'Saved projects','لا توجد مشاريع محفوظة بعد.':'No projects saved yet.','تصدير نسخة احتياطية':'Export backup','طريقة الاستعمال':'How to use','مهم قبل اعتماد كشف الكميات':'Important quantity notes','حفر الخنادق والحفر العام':'Excavation and earthworks','الأساسات والخرسانة':'Foundations and concrete','الحديد والتسليح':'Steel and reinforcement','البناء بالطوب والحجر':'Brick and stone masonry','الأعمدة والجسور والسلالم':'Columns, beams and stairs','البلاكو BA13 والأسقف':'BA13 and ceilings','التلييس واللياسة':'Plastering and rendering','الجبس والديكور':'Gypsum and decoration','العزل المائي والحراري':'Waterproofing and insulation','السيراميك والرخام':'Ceramic and marble','الطلاء والدهان':'Painting and coating','الكهرباء والإنارة':'Electrical and lighting','السباكة والصرف الصحي':'Plumbing and drainage','الأبواب والنوافذ والألمنيوم':'Doors, windows and aluminum','الواجهات الخارجية':'Exterior facades','التدفئة والتكييف':'Heating and air conditioning'}};
+Object.assign(translations.fr,{
+'مكتبة الأعمال':'Bibliothèque des travaux','البحث في المكتبة':'Rechercher dans la bibliothèque','ابحث عن تخصص مثل الكهرباء أو البلاكو':'Rechercher un métier, ex. électricité ou BA13','تصنيف الأعمال':'Catégories de travaux','كل الأعمال':'Tous les travaux','الهيكل والأساسات':'Structure et fondations','التشطيبات والديكور':'Finitions et décoration','التجهيزات والشبكات':'Installations et réseaux','الإعدادات':'Paramètres','إعدادات التطبيق':'Paramètres de l’application','لغة التطبيق':'Langue de l’application','تغيير لغة جميع أقسام التطبيق.':'Changer la langue de toute l’application.','المظهر':'Apparence','اختر الوضع الفاتح أو الليلي.':'Choisissez le mode clair ou sombre.','نهاري':'Clair','ليلي':'Sombre','العملة':'Devise','العملة المعتمدة في الحسابات والأسعار.':'Devise utilisée pour les calculs et les prix.','الدينار الجزائري (DZD)':'Dinar algérien (DZD)','النسخ الاحتياطي واسترجاع البيانات':'Sauvegarde et restauration des données','احتفظ بنسخة من مشاريعك وفواتيرك وأسعار المواد وإعداداتك، ويمكنك استرجاعها لاحقاً على هذا الجهاز.':'Sauvegardez vos projets, factures, prix et paramètres pour les restaurer plus tard sur cet appareil.','تصدير نسخة احتياطية كاملة':'Exporter une sauvegarde complète','استرجاع نسخة احتياطية (JSON)':'Restaurer une sauvegarde (JSON)','حول التطبيق':'À propos','حاسبة ومكتبة أعمال البناء والتشطيب — الجزائر.':'Calculateur et bibliothèque des métiers du bâtiment — Algérie.','لا توجد نتائج. جرّب كلمة بحث أخرى أو اختر كل الأعمال.':'Aucun résultat. Essayez un autre mot ou sélectionnez tous les travaux.','تم استرجاع النسخة الاحتياطية بنجاح.':'Sauvegarde restaurée avec succès.','تعذر استرجاع النسخة: تأكد من اختيار ملف BA13 PRO DZ الصحيح.':'Restauration impossible : choisissez un fichier BA13 PRO DZ valide.',
+'الحفر والردم':'Terrassement et remblayage','الأساسات والخرسانة':'Fondations et béton','الحديد والتسليح':'Ferraillage et armatures','البناء بالطوب والحجر':'Maçonnerie en briques et pierres','الأعمدة والجسور والسلالم':'Poteaux, poutres et escaliers','البلاكو BA13 والأسقف':'BA13 et plafonds','التلييس واللياسة':'Enduits et plâtrerie','الجبس والديكور':'Plâtre et décoration','العزل المائي والحراري':'Étanchéité et isolation','السيراميك والرخام':'Carrelage et marbre','الطلاء والدهان':'Peinture','الكهرباء والإنارة':'Électricité et éclairage','السباكة والصرف الصحي':'Plomberie et assainissement','الأبواب والنوافذ والألمنيوم':'Portes, fenêtres et aluminium','الواجهات الخارجية':'Façades extérieures','التدفئة والتكييف':'Chauffage et climatisation'
+});
+Object.assign(translations.en,{
+'مكتبة الأعمال':'Work Library','البحث في المكتبة':'Search the library','ابحث عن تخصص مثل الكهرباء أو البلاكو':'Search a trade, e.g. electrical or BA13','تصنيف الأعمال':'Work categories','كل الأعمال':'All work','الهيكل والأساسات':'Structure and foundations','التشطيبات والديكور':'Finishing and decoration','التجهيزات والشبكات':'Installations and networks','الإعدادات':'Settings','إعدادات التطبيق':'App settings','لغة التطبيق':'App language','تغيير لغة جميع أقسام التطبيق.':'Change the language across the app.','المظهر':'Appearance','اختر الوضع الفاتح أو الليلي.':'Choose light or dark mode.','نهاري':'Light','ليلي':'Dark','العملة':'Currency','العملة المعتمدة في الحسابات والأسعار.':'Currency used for calculations and prices.','الدينار الجزائري (DZD)':'Algerian dinar (DZD)','النسخ الاحتياطي واسترجاع البيانات':'Backup and restore','احتفظ بنسخة من مشاريعك وفواتيرك وأسعار المواد وإعداداتك، ويمكنك استرجاعها لاحقاً على هذا الجهاز.':'Back up your projects, invoices, material prices and settings for later restoration on this device.','تصدير نسخة احتياطية كاملة':'Export full backup','استرجاع نسخة احتياطية (JSON)':'Restore backup (JSON)','حول التطبيق':'About','حاسبة ومكتبة أعمال البناء والتشطيب — الجزائر.':'Construction and finishing work calculator and library — Algeria.','لا توجد نتائج. جرّب كلمة بحث أخرى أو اختر كل الأعمال.':'No results. Try another search or select all work.','تم استرجاع النسخة الاحتياطية بنجاح.':'Backup restored successfully.','تعذر استرجاع النسخة: تأكد من اختيار ملف BA13 PRO DZ الصحيح.':'Could not restore: choose a valid BA13 PRO DZ backup file.',
+'الحفر والردم':'Excavation and backfilling','الأساسات والخرسانة':'Foundations and concrete','الحديد والتسليح':'Steel and reinforcement','البناء بالطوب والحجر':'Brick and stone masonry','الأعمدة والجسور والسلالم':'Columns, beams and stairs','البلاكو BA13 والأسقف':'BA13 and ceilings','التلييس واللياسة':'Plastering and rendering','الجبس والديكور':'Gypsum and decoration','العزل المائي والحراري':'Waterproofing and thermal insulation','السيراميك والرخام':'Ceramic and marble','الطلاء والدهان':'Painting','الكهرباء والإنارة':'Electrical and lighting','السباكة والصرف الصحي':'Plumbing and drainage','الأبواب والنوافذ والألمنيوم':'Doors, windows and aluminum','الواجهات الخارجية':'Exterior facades','التدفئة والتكييف':'Heating and air conditioning'
+});
+let currentLanguage=localStorage.getItem('ba13language')||'ar';
+const originalText=new WeakMap(), originalPlaceholders=new WeakMap(), originalOptions=new WeakMap();
+function applyLanguage(lang){currentLanguage=translations[lang]?lang:'ar';localStorage.setItem('ba13language',currentLanguage);document.documentElement.lang=currentLanguage;document.documentElement.dir=currentLanguage==='ar'?'rtl':'ltr';$('languageSelect').value=currentLanguage;if($('settingsLanguage'))$('settingsLanguage').value=currentLanguage;const dict=translations[currentLanguage]||{};const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=walk.nextNode()){if(!originalText.has(n))originalText.set(n,n.nodeValue);const raw=originalText.get(n),trim=raw.trim();n.nodeValue=dict[trim]?raw.replace(trim,dict[trim]):raw;}document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(el=>{if(!originalPlaceholders.has(el))originalPlaceholders.set(el,el.placeholder);const v=originalPlaceholders.get(el);el.placeholder=dict[v]||v});document.querySelectorAll('option').forEach(el=>{if(!originalOptions.has(el))originalOptions.set(el,el.textContent);const v=originalOptions.get(el).trim();el.textContent=dict[v]||originalOptions.get(el)});document.querySelectorAll('[aria-label]').forEach(el=>{if(dict[el.getAttribute('aria-label')])el.setAttribute('aria-label',dict[el.getAttribute('aria-label')])});}
+$('languageSelect').addEventListener('change',e=>{renderPrices();renderProjects();renderTradeCards();renderTradeInvoices();applyLanguage(e.target.value);$('settingsLanguage').value=e.target.value;refreshTradeHeading();});
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['calc','services','materials','projects','settings','help'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab));if(b.dataset.tab==='projects')renderProjects();if(b.dataset.tab==='services')renderTradeInvoices()});
+renderPrices();renderProjects();renderTradeCards();renderTradeInvoices();applyLanguage(currentLanguage);$('settingsLanguage').value=currentLanguage;refreshTradeHeading();applyTheme((JSON.parse(localStorage.getItem('ba13settings')||'{}')).theme||'light');document.querySelectorAll('#calc input, #calc select').forEach(x=>x.addEventListener('input',()=>calc()));$('spotCount').addEventListener('input',render3D);$('ledColor').addEventListener('change',render3D);$('showLed3d').addEventListener('change',render3D);calc();
+
+
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 </script>
 </body></html>
