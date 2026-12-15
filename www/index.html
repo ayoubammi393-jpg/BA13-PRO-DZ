@@ -194,7 +194,19 @@ $('savePrices').onclick=()=>{let p={};document.querySelectorAll('[data-price]').
 function renderProjects(){let a=JSON.parse(localStorage.getItem('ba13projects')||'[]');$('projectList').innerHTML=a.length?a.map(x=>`<div class="project"><b>${x.client}</b><p>${x.kind} — ${x.area} م²</p><b>${money(x.total)}</b><small> — ${x.date}</small></div>`).join(''):'لا توجد مشاريع محفوظة بعد.'}
 $('export').onclick=()=>{let blob=new Blob([JSON.stringify({projects:JSON.parse(localStorage.getItem('ba13projects')||'[]'),prices:prices()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='BA13-PRO-DZ-backup.json';a.click();URL.revokeObjectURL(a.href)};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['calc','materials','projects','help'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab));if(b.dataset.tab==='projects')renderProjects()});
-renderPrices();renderProjects();document.querySelectorAll('#calc input, #calc select').forEach(x=>x.addEventListener('input',()=>calc()));$('spotCount').addEventListener('input',render3D);$('ledColor').addEventListener('change',render3D);$('showLed3d').addEventListener('change',render3D);calc();
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+renderPrices();
+renderProjects();
+document.querySelectorAll('#calc input, #calc select').forEach(x => x.addEventListener('input', () => calc()));
+$('spotCount').addEventListener('input', render3D);
+$('ledColor').addEventListener('change', render3D);
+$('showLed3d').addEventListener('change', render3D);
+calc();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js');
+  });
+}
 </script>
-</body></html>
+</body>
+</html>
