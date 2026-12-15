@@ -1,212 +1,335 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#12304a"><meta name="description" content="حاسبة مشاريع البلاكو BA13 في الجزائر">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12304a">
+<meta name="description" content="Khedemtou / BA13 PRO DZ - حاسبة ومسيّر مشاريع البناء">
 <link rel="manifest" href="manifest.webmanifest">
-<title>BA13 PRO DZ</title>
+<title>خدمتو | BA13 PRO DZ</title>
 <style>
-:root{--navy:#12304a;--blue:#176b87;--bg:#f3f6f8;--card:#fff;--muted:#667785;--line:#dce5ea;--green:#147d56}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Arabic",sans-serif;background:var(--bg);color:#172b3a}
-header{background:linear-gradient(135deg,var(--navy),var(--blue));color:white;padding:22px 18px 28px;border-radius:0 0 22px 22px}
-header h1{margin:0 0 7px;font-size:25px}header p{margin:0;color:#d8eaf1;font-size:14px}
-main{max-width:760px;margin:auto;padding:14px}
-nav{display:flex;gap:8px;overflow:auto;margin:0 0 14px}
-nav button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:12px;padding:11px 14px;color:var(--navy);font-weight:bold}
-nav button.active{background:var(--navy);color:white}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:13px;box-shadow:0 3px 12px #193b4b0a}
-h2{font-size:18px;margin:0 0 14px;color:var(--navy)}h3{font-size:15px;margin:14px 0 8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+:root{
+  --navy:#12304a;--blue:#176b87;--bg:#f3f6f8;--card:#fff;
+  --muted:#667785;--line:#dce5ea;--green:#147d56;--accent:#d97706;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,"Noto Sans Arabic",sans-serif;
+  background:var(--bg);color:#172b3a;line-height:1.5;
+}
+header{
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  color:#fff;padding:20px 18px 26px;border-radius:0 0 22px 22px;
+}
+.header-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;max-width:860px;margin:auto}
+header h1{margin:0 0 5px;font-size:24px}
+header p{margin:0;color:#d8eaf1;font-size:14px}
+.lang-switch{display:flex;gap:6px;background:rgba(255,255,255,.14);padding:4px;border-radius:12px}
+.lang-switch button{
+  border:0;background:transparent;color:#fff;padding:6px 11px;border-radius:9px;
+  font-weight:700;font-size:13px;cursor:pointer;
+}
+.lang-switch button.active{background:#fff;color:var(--navy)}
+main{max-width:860px;margin:auto;padding:14px}
+nav{display:flex;gap:8px;overflow:auto;margin:0 0 14px;padding-bottom:4px}
+nav button{
+  white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:12px;
+  padding:11px 14px;color:var(--navy);font-weight:700;cursor:pointer;transition:.15s;
+}
+nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mode-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.mode-btn{
+  border:1px solid var(--line);background:#fff;color:var(--navy);padding:12px 10px;
+  border-radius:13px;font-weight:700;font-size:14px;cursor:pointer;text-align:center;
+}
+.mode-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:16px;margin-bottom:13px;box-shadow:0 3px 12px #193b4b0a;
+}
+h2{font-size:18px;margin:0 0 12px;color:var(--navy)}
+h3{font-size:15px;margin:14px 0 8px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 label{font-size:13px;color:var(--muted);display:block;margin-bottom:5px}
-input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;color:#172b3a}
-.full{grid-column:1/-1}.btn{border:0;background:var(--blue);color:white;padding:13px 16px;border-radius:11px;font-weight:bold;font-size:15px;width:100%;margin-top:10px}
-.btn.secondary{background:#e8f0f4;color:var(--navy)}.btn.green{background:var(--green)}
-.metric{background:#eef6f8;padding:13px;border-radius:12px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:20px;margin-top:5px;color:var(--navy)}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 5px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted)}
-.total{font-size:25px;color:var(--green);font-weight:bold}
-.note{font-size:12px;color:var(--muted);line-height:1.7}
-.hidden{display:none}.actions{display:flex;gap:8px}.actions button{flex:1}
-.project{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
-.preview3d-wrap{height:300px;overflow:hidden;background:linear-gradient(145deg,#eaf1f5,#dbe6ec);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-top:12px;perspective:900px}
-.preview3d{width:82%;transform:rotateX(52deg) rotateZ(-28deg) scale(.9);transform-style:preserve-3d;filter:drop-shadow(18px 24px 8px #17384a33)}
+input,select{
+  width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;font-size:15px;color:#172b3a;
+}
+input[type="checkbox"]{width:auto}
+.check-row{display:flex;align-items:center;gap:8px;padding-top:6px}
+.check-row label{margin:0;color:#172b3a;font-size:14px}
+.full{grid-column:1/-1}
+.btn{
+  border:0;background:var(--blue);color:#fff;padding:12px 16px;border-radius:11px;
+  font-weight:700;font-size:15px;width:100%;margin-top:10px;cursor:pointer;
+}
+.btn.secondary{background:#e8f0f4;color:var(--navy)}
+.btn.green{background:var(--green)}
+.btn.danger{background:#fee2e2;color:#991b1b}
+.metric{background:#eef6f8;padding:13px;border-radius:12px}
+.metric small{color:var(--muted);display:block}
+.metric strong{display:block;font-size:19px;margin-top:5px;color:var(--navy)}
+.total{font-size:26px;color:var(--green);font-weight:800;margin:6px 0 12px}
+.note{font-size:12px;color:var(--muted);line-height:1.7;margin:8px 0 0}
+.hidden{display:none !important}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1;min-width:140px}
+.project{
+  border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.preview3d-wrap{
+  height:290px;overflow:hidden;background:linear-gradient(145deg,#eaf1f5,#dbe6ec);
+  border-radius:14px;display:flex;align-items:center;justify-content:center;
+  margin-top:12px;perspective:900px;
+}
+.preview3d{
+  width:82%;transform:rotateX(52deg) rotateZ(-28deg) scale(.9);
+  transform-style:preserve-3d;filter:drop-shadow(18px 24px 8px #17384a33);
+}
 #ceiling3d{width:100%;height:auto;display:block;overflow:visible}
 #ceiling3d .spot{fill:#fff3a6;stroke:#b7791f;stroke-width:3;filter:drop-shadow(0 0 7px #fbbf24)}
 #ceiling3d .spot-core{fill:#f59e0b}
 #ceiling3d .ledline{fill:none;stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 7px currentColor)}
-@media(max-width:430px){.preview3d-wrap{height:240px}.preview3d{width:88%}}
-
-@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}header h1{font-size:22px}}
+@media(max-width:600px){
+  .grid-3{grid-template-columns:1fr 1fr}
+  .mode-bar{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+  .preview3d-wrap{height:230px}.preview3d{width:88%}
+  header h1{font-size:21px}
+}
+@media print{
+  header,nav,.mode-bar,.actions,.no-print{display:none !important}
+  body{background:#fff}
+  .card{box-shadow:none;break-inside:avoid}
+}
 </style>
 </head>
 <body>
-<header><h1>BA13 PRO DZ</h1><p>حاسبة ومسيّر مشاريع البلاكو — الجزائر</p></header>
+<header>
+  <div class="header-top">
+    <div>
+      <h1 data-i18n="appTitle">خدمتو — BA13 PRO DZ</h1>
+      <p data-i18n="appSubtitle">حاسبة ومسيّر مشاريع البناء والسبيغة والبلاكو — الجزائر</p>
+    </div>
+    <div class="lang-switch" aria-label="Language switcher">
+      <button type="button" data-lang="ar" class="active">العربية</button>
+      <button type="button" data-lang="fr">Français</button>
+      <button type="button" data-lang="en">English</button>
+    </div>
+  </div>
+</header>
+
 <main>
-<nav>
-<button class="active" data-tab="calc">الحساب</button><button data-tab="materials">المواد</button><button data-tab="projects">مشاريعي</button><button data-tab="help">مساعدة</button>
-</nav>
-<section id="calc">
-<div class="card">
-<h2>معلومات المشروع</h2>
-<div class="grid">
-<div class="full"><label>اسم الزبون / المشروع</label><input id="client" placeholder="مثال: سقف منزل السيد أحمد"></div>
-<div><label>نوع الأشغال</label><select id="kind"><option value="ceiling">سقف مستعار</option><option value="wall">تكسية جدار</option><option value="partition">قاطع / Cloison</option><option value="decor">ديكور جبس</option></select></div>
-<div><label>المساحة (م²)</label><input id="area" type="number" min="0" step=".1" value="50"></div>
-<div><label>سعر المواد للمتر (دج)</label><input id="matRate" type="number" min="0" value="1800"></div>
-<div><label>سعر اليد العاملة للمتر (دج)</label><input id="laborRate" type="number" min="0" value="800"></div>
-<div><label>نسبة الهدر (%)</label><input id="waste" type="number" min="0" max="100" value="10"></div>
-<div><label>ربح إضافي (%)</label><input id="profit" type="number" min="0" value="0"></div>
-<div><label>طول الغرفة (م)</label><input id="roomL" type="number" min="0" step=".1" value="5"></div>
-<div><label>عرض الغرفة (م)</label><input id="roomW" type="number" min="0" step=".1" value="4"></div>
-<div><label>مسافة F47 بين الخطوط (سم)</label><input id="f47space" type="number" min="1" step="1" value="40"></div>
-<div><label>مسافة Suspente على الخط (سم)</label><input id="hangspace" type="number" min="1" step="1" value="100"></div>
-<div><label>طول لوح BA13 (م)</label><input id="boardL" type="number" min=".1" step=".1" value="2.4"></div>
-<div><label>عرض لوح BA13 (م)</label><input id="boardW" type="number" min=".1" step=".1" value="1.2"></div>
-</div>
-<button class="btn" id="calculate">احسب المشروع</button>
-</div>
-<div class="card">
-<h2>ديكور السقف: مربعات ومستطيلات وLED</h2>
-<p class="note">أدخل عدد الأشكال وأبعادها. الحساب يعطي أطوال المحيطات التقديرية للبروفيل/الديكور وشريط LED.</p>
-<div class="grid">
-<div><label>عدد المستطيلات</label><input id="rectCount" type="number" min="0" value="1"></div>
-<div><label>طول المستطيل (م)</label><input id="rectL" type="number" min="0" step=".1" value="3"></div>
-<div><label>عرض المستطيل (م)</label><input id="rectW" type="number" min="0" step=".1" value="2"></div>
-<div><label>عدد المربعات</label><input id="squareCount" type="number" min="0" value="0"></div>
-<div><label>طول ضلع المربع (م)</label><input id="squareSide" type="number" min="0" step=".1" value="1"></div>
-<div><label>هامش زيادة للـ LED (%)</label><input id="ledWaste" type="number" min="0" value="5"></div>
-<div class="full"><label>سعر متر LED (دج) — اختياري</label><input id="ledRate" type="number" min="0" value="0"></div>
-</div>
-<div class="grid" style="margin-top:12px">
-<div class="metric"><small>محيط المستطيلات</small><strong id="rectPerim">0 م</strong></div>
-<div class="metric"><small>محيط المربعات</small><strong id="squarePerim">0 م</strong></div>
-<div class="metric"><small>إجمالي LED مع الهدر</small><strong id="ledLength">0 م</strong></div>
-<div class="metric"><small>تكلفة LED التقديرية</small><strong id="ledCost">0 دج</strong></div>
-</div>
-</div>
-<div class="card"><h2>مخطط السقف التفاعلي</h2><p class="note">يتحدث الرسم عند تغيير أبعاد الغرفة ومسافات F47 والديكور. الرسم توضيحي وليس مخطط تنفيذ هندسي.</p><div style="background:#f4f8fa;border:1px solid #dce5ea;border-radius:12px;padding:8px"><svg id="ceilingPlan" viewBox="0 0 600 420" role="img" aria-label="مخطط السقف" style="width:100%;height:auto;display:block"></svg></div><p class="note">الأزرق: حدود الغرفة — البرتقالي: خطوط F47 — الأخضر المتقطع: مسار LED — الرمادي: أشكال الديكور.</p></div>
-<div class="card">
-<h2>معاينة السقف ثلاثية الأبعاد</h2>
-<p class="note">معاينة منظور ثلاثية الأبعاد مبسطة تساعدك تتخيل توزيع الديكور والإنارة. ليست نموذج CAD ولا مخطط تنفيذ.</p>
-<div class="grid">
-<div><label>عدد السبوتات</label><input id="spotCount" type="number" min="0" max="30" value="6"></div>
-<div><label>لون إضاءة LED</label><select id="ledColor"><option value="#19a875">أخضر</option><option value="#f59e0b">أصفر دافئ</option><option value="#60a5fa">أزرق</option><option value="#e5e7eb">أبيض</option></select></div>
-<div class="full"><label><input id="showLed3d" type="checkbox" checked style="width:auto;vertical-align:middle"> إظهار شريط LED</label></div>
-</div>
-<div class="preview3d-wrap"><div class="preview3d"><svg id="ceiling3d" viewBox="0 0 600 420" role="img" aria-label="معاينة منظور ثلاثي الأبعاد للسقف"></svg></div></div>
-<p class="note">الدوائر الصفراء تمثل السبوتات. غيّر العدد أو أبعاد الغرفة والديكور لمعاينة التوزيع. مواقع السبوتات موزعة تلقائياً بشكل تقريبي.</p>
-</div>
-<div class="card">
-<h2>ملخص التكلفة</h2>
-<div class="grid">
-<div class="metric"><small>تكلفة المواد مع الهدر</small><strong id="materialsCost">0 دج</strong></div>
-<div class="metric"><small>اليد العاملة</small><strong id="laborCost">0 دج</strong></div>
-<div class="metric"><small>الربح الإضافي</small><strong id="profitCost">0 دج</strong></div>
-<div class="metric"><small>المساحة</small><strong id="areaOut">0 م²</strong></div>
-</div>
-<h3>السعر المقترح للزبون</h3><div class="total" id="grandTotal">0 دج</div>
-<div class="actions"><button class="btn green" id="save">حفظ المشروع</button><button class="btn secondary" id="share">نسخ عرض السعر</button></div>
-<p class="note">تنبيه: سعر المواد للمتر هو قيمة تدخلها أنت حسب أسعار السوق ونظام التركيب. النتائج تقديرية وليست كشف كميات هندسي.</p>
-</div>
-<div class="card">
-<h2>كشف كميات السقف F47 (تقديري)</h2>
-<div class="grid">
-<div class="metric"><small>عدد خطوط F47</small><strong id="f47count">—</strong></div>
-<div class="metric"><small>إجمالي طول F47</small><strong id="f47length">—</strong></div>
-<div class="metric"><small>عدد Suspentes</small><strong id="hangcount">—</strong></div>
-<div class="metric"><small>Rails محيطية</small><strong id="railLength">—</strong></div>
-<div class="metric"><small>ألواح BA13</small><strong id="boardCount">—</strong></div>
-<div class="metric"><small>المساحة حسب الأبعاد</small><strong id="geoArea">—</strong></div>
-</div>
-<p class="note">الحساب يفترض أن خطوط F47 تمتد بطول الغرفة وتتوزع على عرضها. عدد التعليقات محسوب حسب المسافة التي تدخلها. لا يشمل وصلات أو فتحات أو تفاصيل الديكور. راجع المخطط والمواصفات المعتمدة قبل الشراء.</p>
-</div>
-</section>
-<section id="materials" class="hidden">
-<div class="card">
-<h2>دفتر أسعار المواد</h2><p class="note">أدخل أسعار القطع والمواد عندك بالدينار. تُحفظ على هذا الجهاز.</p>
-<div class="grid" id="priceFields"></div>
-<button class="btn" id="savePrices">حفظ الأسعار</button>
-</div>
-<div class="card"><h2>قائمة المواد المعتادة</h2><div id="materialList"></div></div>
-</section>
-<section id="projects" class="hidden"><div class="card"><h2>المشاريع المحفوظة</h2><div id="projectList">لا توجد مشاريع محفوظة بعد.</div><button class="btn secondary" id="export">تصدير نسخة احتياطية</button></div></section>
-<section id="help" class="hidden"><div class="card"><h2>طريقة الاستعمال</h2><p>1. أدخل اسم المشروع ونوع الأشغال والمساحة.</p><p>2. أدخل سعر المواد للمتر حسب نظامك وأسعار الموردين.</p><p>3. أدخل اليد العاملة والهدر والربح، ثم اضغط احسب.</p><p>4. احفظ المشروع أو انسخ عرض السعر وأرسله للزبون.</p><hr><h3>مهم قبل اعتماد كشف الكميات</h3><p class="note">حساب عدد Fourrure F47 وRails وMontants وSuspentes يتطلب معرفة النظام والمسافات بين القطع وأبعاد الغرفة والفتحات. هذه النسخة الأولى لا تفترض هذه القياسات حتى لا تعطيك كميات غير صحيحة.</p></div></section>
-</main>
-<script>
-const $=id=>document.getElementById(id), money=n=>Math.round(n).toLocaleString('fr-FR')+' دج';
-let last={};
-const mats=[["لوح BA13","board"],["Fourrure F47","f47"],["Rail / Cornière","rail"],["Montant","stud"],["Suspente","hanger"],["Éclisse / raccord","splice"],["Vis TTPC","screws"],["Bande à joint","tape"],["Enduit","putty"],["Isolant","insulation"]];
-const defaults={board:0,f47:0,rail:0,stud:0,hanger:0,splice:0,screws:0,tape:0,putty:0,insulation:0};
-function prices(){return JSON.parse(localStorage.getItem('ba13prices')||JSON.stringify(defaults))}
-function renderPrices(){let p=prices();$('priceFields').innerHTML=mats.map(([name,key])=>`<div><label>${name} — دج</label><input type="number" min="0" data-price="${key}" value="${p[key]||0}"></div>`).join('');$('materialList').innerHTML=mats.map(([n,k])=>`<p>${n}: <b>${money(p[k]||0)}</b></p>`).join('')}
-function calc(){let a=+ $('area').value||0,m=+$('matRate').value||0,l=+$('laborRate').value||0,w=+$('waste').value||0,p=+$('profit').value||0;let mc=a*m*(1+w/100),lc=a*l,pc=(mc+lc)*p/100;let L=+$('roomL').value||0,W=+$('roomW').value||0,fs=+$('f47space').value||0,hs=+$('hangspace').value||0,bL=+$('boardL').value||0,bW=+$('boardW').value||0;let lines=(W>0&&fs>0)?Math.ceil(W/(fs/100))+1:0, fLen=lines*L, hangers=(L>0&&hs>0&&lines>0)?lines*(Math.ceil(L/(hs/100))+1):0, perimeter=2*(L+W), boards=(bL>0&&bW>0)?Math.ceil((L*W)/(bL*bW)):0;let rc=+$('rectCount').value||0,rL=+$('rectL').value||0,rW=+$('rectW').value||0,sc=+$('squareCount').value||0,ss=+$('squareSide').value||0,lw=+$('ledWaste').value||0,lr=+$('ledRate').value||0;let rp=rc*2*(rL+rW),sp=sc*4*ss,led=(rp+sp)*(1+lw/100),ledc=led*lr;last={client:$('client').value||'مشروع بلاكو',kind:$('kind').selectedOptions[0].text,area:a,materials:mc,labor:lc,profit:pc,total:mc+lc+pc, f47Lines:lines,f47Length:fLen,hangers:hangers,perimeter:perimeter,boards:boards,rectPerimeter:rp,squarePerimeter:sp,ledLength:led,ledCost:ledc};$('rectPerim').textContent=rp.toFixed(1)+' م';$('squarePerim').textContent=sp.toFixed(1)+' م';$('ledLength').textContent=led.toFixed(1)+' م';$('ledCost').textContent=money(ledc);$('materialsCost').textContent=money(mc);$('laborCost').textContent=money(lc);$('profitCost').textContent=money(pc);$('areaOut').textContent=a+' م²';$('grandTotal').textContent=money(last.total);$('f47count').textContent=lines+' خط';$('f47length').textContent=fLen.toFixed(1)+' م';$('hangcount').textContent=hangers+' حبة';$('railLength').textContent=perimeter.toFixed(1)+' م';$('boardCount').textContent=boards+' لوح';$('geoArea').textContent=(L*W).toFixed(2)+' م²';renderPlan()}
+  <nav>
+    <button type="button" class="active" data-tab="calc" data-i18n="tabCalc">الحساب</button>
+    <button type="button" data-tab="materials" data-i18n="tabMaterials">المواد</button>
+    <button type="button" data-tab="projects" data-i18n="tabProjects">مشاريعي</button>
+    <button type="button" data-tab="help" data-i18n="tabHelp">مساعدة</button>
+  </nav>
 
+  <section id="calc">
+    <div class="card">
+      <h2 data-i18n="projectInfo">معلومات المشروع</h2>
+      <div class="mode-bar">
+        <button type="button" class="mode-btn active" data-mode="ba13" data-i18n="modeBa13">البلاكو BA13</button>
+        <button type="button" class="mode-btn" data-mode="paint" data-i18n="modePaint">السبيغة (الدهان)</button>
+        <button type="button" class="mode-btn" data-mode="house" data-i18n="modeHouse">بناء المنازل</button>
+      </div>
+      <div class="grid">
+        <div class="full">
+          <label data-i18n="clientLabel">اسم الزبون / المشروع</label>
+          <input id="client" data-i18n-ph="clientPh" placeholder="مثال: مشروع منزل السيد أحمد">
+        </div>
+        <div>
+          <label data-i18n="wasteLabel">نسبة الهدر (%)</label>
+          <input id="waste" type="number" min="0" max="100" step="1" value="10">
+        </div>
+        <div>
+          <label data-i18n="profitLabel">ربح إضافي (%)</label>
+          <input id="profit" type="number" min="0" step="1" value="0">
+        </div>
+      </div>
+    </div>
 
-function render3D(){
- const svg=$('ceiling3d'); if(!svg)return;
- const L=Math.max(.1,+$('roomL').value||5), W=Math.max(.1,+$('roomW').value||4);
- const rc=Math.min(8,Math.max(0,+$('rectCount').value||0)), rw=Math.max(0,+$('rectL').value||0), rh=Math.max(0,+$('rectW').value||0);
- const sc=Math.min(8,Math.max(0,+$('squareCount').value||0)), ss=Math.max(0,+$('squareSide').value||0);
- const spots=Math.min(30,Math.max(0,+$('spotCount').value||0));
- const color=$('ledColor')?.value||'#19a875', showLed=$('showLed3d')?.checked!==false;
- const x=75,y=55,w=450,h=300, sx=w/L, sy=h/W;
- let s=`<defs><linearGradient id="ceilingShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient></defs>
- <polygon points="${x},${y} ${x+w},${y} ${x+w},${y+h} ${x},${y+h}" fill="url(#ceilingShade)" stroke="#176b87" stroke-width="7"/>
- <polygon points="${x+12},${y+12} ${x+w-12},${y+12} ${x+w-12},${y+h-12} ${x+12},${y+h-12}" fill="none" stroke="#94a3b8" stroke-width="2"/>`;
- function frame(sw,sh,index){
-   if(sw<=0||sh<=0||sw>L||sh>W)return;
-   const cols=Math.ceil(Math.sqrt(index+1)), rows=Math.ceil((index+1)/cols);
-   const cx=x+w*(index%cols+1)/(cols+1), cy=y+h*(Math.floor(index/cols)+1)/(rows+1);
-   const ww=sw*sx, hh=sh*sy, xx=Math.max(x+8,Math.min(x+w-ww-8,cx-ww/2)), yy=Math.max(y+8,Math.min(y+h-hh-8,cy-hh/2));
-   s+=`<rect x="${xx}" y="${yy}" width="${ww}" height="${hh}" fill="none" stroke="#64748b" stroke-width="5"/>`;
-   if(showLed)s+=`<rect class="ledline" x="${xx+5}" y="${yy+5}" width="${Math.max(1,ww-10)}" height="${Math.max(1,hh-10)}" stroke="${color}" rx="2"/>`;
- }
- for(let i=0;i<rc;i++)frame(rw,rh,i);
- for(let i=0;i<sc;i++)frame(ss,ss,rc+i);
- for(let i=0;i<spots;i++){
-   const cols=Math.ceil(Math.sqrt(spots)), rows=Math.ceil(spots/cols);
-   const cx=x+w*(i%cols+1)/(cols+1), cy=y+h*(Math.floor(i/cols)+1)/(rows+1);
-   s+=`<circle class="spot" cx="${cx}" cy="${cy}" r="10"/><circle class="spot-core" cx="${cx}" cy="${cy}" r="4"/>`;
- }
- s+=`<text x="300" y="405" text-anchor="middle" font-size="13" fill="#475569">معاينة منظور تقريبية للسقف</text>`;
- svg.innerHTML=s;
-}
+    <!-- قسم البلاكو BA13 -->
+    <div id="panel-ba13">
+      <div class="card">
+        <h2 data-i18n="ba13Params">معطيات أشغال البلاكو BA13</h2>
+        <div class="grid">
+          <div>
+            <label data-i18n="kindLabel">نوع الأشغال</label>
+            <select id="kind">
+              <option value="ceiling" data-i18n="kindCeiling">سقف مستعار</option>
+              <option value="wall" data-i18n="kindWall">تكسية جدار</option>
+              <option value="partition" data-i18n="kindPartition">قاطع / Cloison</option>
+              <option value="decor" data-i18n="kindDecor">ديكور جبس</option>
+            </select>
+          </div>
+          <div><label data-i18n="areaLabel">المساحة (م²)</label><input id="area" type="number" min="0" step=".1" value="50"></div>
+          <div><label data-i18n="matRateLabel">سعر المواد للمتر (دج)</label><input id="matRate" type="number" min="0" value="1800"></div>
+          <div><label data-i18n="laborRateLabel">سعر اليد العاملة للمتر (دج)</label><input id="laborRate" type="number" min="0" value="800"></div>
+          <div><label data-i18n="roomLLabel">طول الغرفة (م)</label><input id="roomL" type="number" min=".1" step=".1" value="5"></div>
+          <div><label data-i18n="roomWLabel">عرض الغرفة (م)</label><input id="roomW" type="number" min=".1" step=".1" value="4"></div>
+          <div><label data-i18n="f47SpaceLabel">مسافة F47 بين الخطوط (سم)</label><input id="f47space" type="number" min="1" step="1" value="40"></div>
+          <div><label data-i18n="hangSpaceLabel">مسافة Suspente على الخط (سم)</label><input id="hangspace" type="number" min="1" step="1" value="100"></div>
+          <div><label data-i18n="boardLLabel">طول لوح BA13 (م)</label><input id="boardL" type="number" min=".1" step=".1" value="2.4"></div>
+          <div><label data-i18n="boardWLabel">عرض لوح BA13 (م)</label><input id="boardW" type="number" min=".1" step=".1" value="1.2"></div>
+        </div>
+      </div>
 
-function renderPlan(){
- const svg=$('ceilingPlan'); if(!svg)return;
- const L=Math.max(.1,+$('roomL').value||5), W=Math.max(.1,+$('roomW').value||4);
- const fs=Math.max(0,+$('f47space').value||0)/100;
- const rc=Math.min(8,Math.max(0,+$('rectCount').value||0)), rw=Math.max(0,+$('rectL').value||0), rh=Math.max(0,+$('rectW').value||0);
- const sc=Math.min(8,Math.max(0,+$('squareCount').value||0)), ss=Math.max(0,+$('squareSide').value||0);
- const x0=65,y0=48,scale=Math.min(470/L,300/W),pw=L*scale,ph=W*scale;
- let s=`<rect width="600" height="420" rx="12" fill="#f4f8fa"/><rect x="${x0}" y="${y0}" width="${pw}" height="${ph}" fill="#fff" stroke="#176b87" stroke-width="5"/>`;
- if(fs>0){let count=Math.max(0,Math.ceil(W/fs)-1);for(let i=1;i<=count;i++){let y=y0+i*fs*scale;if(y<y0+ph)s+=`<line x1="${x0}" y1="${y}" x2="${x0+pw}" y2="${y}" stroke="#d97706" stroke-width="2" stroke-dasharray="7 4"/>`;}}
- function shape(w,h,index){if(w<=0||h<=0||w>L||h>W)return;let ww=w*scale,hh=h*scale,cols=Math.ceil(Math.sqrt(index+1)),rows=Math.ceil((index+1)/cols),cx=x0+pw*(index%cols+1)/(cols+1),cy=y0+ph*(Math.floor(index/cols)+1)/(rows+1),xx=Math.max(x0+3,Math.min(x0+pw-ww-3,cx-ww/2)),yy=Math.max(y0+3,Math.min(y0+ph-hh-3,cy-hh/2));s+=`<rect x="${xx}" y="${yy}" width="${ww}" height="${hh}" fill="none" stroke="#64748b" stroke-width="3"/><rect x="${xx+4}" y="${yy+4}" width="${Math.max(0,ww-8)}" height="${Math.max(0,hh-8)}" fill="none" stroke="#15966a" stroke-width="2" stroke-dasharray="5 4"/>`;}
- for(let i=0;i<rc;i++)shape(rw,rh,i);for(let i=0;i<sc;i++)shape(ss,ss,rc+i);
- s+=`<text x="${x0+pw/2}" y="${y0+ph+27}" text-anchor="middle" font-size="15" fill="#12304a">${L.toFixed(2)} م</text><text x="${x0-14}" y="${y0+ph/2}" text-anchor="middle" font-size="15" fill="#12304a" transform="rotate(-90 ${x0-14} ${y0+ph/2})">${W.toFixed(2)} م</text><text x="300" y="395" text-anchor="middle" font-size="12" fill="#667785">مخطط توضيحي — ليس مخطط تنفيذ</text>`;
- svg.innerHTML=s;
- render3D();
-}
+      <div class="card">
+        <h2 data-i18n="decorTitle">ديكور السقف: مربعات ومستطيلات وLED</h2>
+        <p class="note" data-i18n="decorNote">أدخل عدد الأشكال وأبعادها لحساب أطوال المحيطات وشريط LED التقديري.</p>
+        <div class="grid">
+          <div><label data-i18n="rectCountLabel">عدد المستطيلات</label><input id="rectCount" type="number" min="0" value="1"></div>
+          <div><label data-i18n="rectLLabel">طول المستطيل (م)</label><input id="rectL" type="number" min="0" step=".1" value="3"></div>
+          <div><label data-i18n="rectWLabel">عرض المستطيل (م)</label><input id="rectW" type="number" min="0" step=".1" value="2"></div>
+          <div><label data-i18n="sqCountLabel">عدد المربعات</label><input id="squareCount" type="number" min="0" value="0"></div>
+          <div><label data-i18n="sqSideLabel">طول ضلع المربع (م)</label><input id="squareSide" type="number" min="0" step=".1" value="1"></div>
+          <div><label data-i18n="ledWasteLabel">هامش زيادة للـ LED (%)</label><input id="ledWaste" type="number" min="0" value="5"></div>
+          <div class="full"><label data-i18n="ledRateLabel">سعر متر LED (دج) — اختياري</label><input id="ledRate" type="number" min="0" value="0"></div>
+        </div>
+        <div class="grid" style="margin-top:12px">
+          <div class="metric"><small data-i18n="rectPerimLbl">محيط المستطيلات</small><strong id="rectPerim">0 م</strong></div>
+          <div class="metric"><small data-i18n="sqPerimLbl">محيط المربعات</small><strong id="squarePerim">0 م</strong></div>
+          <div class="metric"><small data-i18n="ledLenLbl">إجمالي LED مع الهدر</small><strong id="ledLength">0 م</strong></div>
+          <div class="metric"><small data-i18n="ledCostLbl">تكلفة LED التقديرية</small><strong id="ledCost">0 دج</strong></div>
+        </div>
+      </div>
 
-$('calculate').onclick=calc;
-$('save').onclick=()=>{calc();let arr=JSON.parse(localStorage.getItem('ba13projects')||'[]');arr.unshift({...last,date:new Date().toLocaleDateString('fr-DZ')});localStorage.setItem('ba13projects',JSON.stringify(arr));renderProjects();alert('تم حفظ المشروع على هذا الجهاز')};
-$('share').onclick=()=>{calc();let s=`عرض سعر — BA13 PRO DZ\nالمشروع: ${last.client}\nالأشغال: ${last.kind}\nالمساحة: ${last.area} م²\nالمواد: ${money(last.materials)}\nاليد العاملة: ${money(last.labor)}\nالربح: ${money(last.profit)}\nالمجموع: ${money(last.total)}\n\nكشف سقف F47 التقديري:\nخطوط F47: ${last.f47Lines}\nطول F47: ${last.f47Length.toFixed(1)} م\nSuspentes: ${last.hangers}\nRail محيطي: ${last.perimeter.toFixed(1)} م\nألواح BA13: ${last.boards}\nمحيط المستطيلات: ${last.rectPerimeter.toFixed(1)} م\nمحيط المربعات: ${last.squarePerimeter.toFixed(1)} م\nLED مع الهدر: ${last.ledLength.toFixed(1)} م\nتكلفة LED: ${money(last.ledCost)}`;navigator.clipboard?.writeText(s).then(()=>alert('تم نسخ عرض السعر')).catch(()=>alert(s))};
-$('savePrices').onclick=()=>{let p={};document.querySelectorAll('[data-price]').forEach(x=>p[x.dataset.price]=+x.value||0);localStorage.setItem('ba13prices',JSON.stringify(p));renderPrices();alert('تم حفظ الأسعار')};
-function renderProjects(){let a=JSON.parse(localStorage.getItem('ba13projects')||'[]');$('projectList').innerHTML=a.length?a.map(x=>`<div class="project"><b>${x.client}</b><p>${x.kind} — ${x.area} م²</p><b>${money(x.total)}</b><small> — ${x.date}</small></div>`).join(''):'لا توجد مشاريع محفوظة بعد.'}
-$('export').onclick=()=>{let blob=new Blob([JSON.stringify({projects:JSON.parse(localStorage.getItem('ba13projects')||'[]'),prices:prices()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='BA13-PRO-DZ-backup.json';a.click();URL.revokeObjectURL(a.href)};
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['calc','materials','projects','help'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab));if(b.dataset.tab==='projects')renderProjects()});
-renderPrices();
-renderProjects();
-document.querySelectorAll('#calc input, #calc select').forEach(x => x.addEventListener('input', () => calc()));
-$('spotCount').addEventListener('input', render3D);
-$('ledColor').addEventListener('change', render3D);
-$('showLed3d').addEventListener('change', render3D);
-calc();
+      <div class="card">
+        <h2 data-i18n="planTitle">مخطط السقف التفاعلي</h2>
+        <p class="note" data-i18n="planNote">رسم توضيحي يتحدث تلقائياً مع أبعاد الغرفة ومسافات F47 والديكور.</p>
+        <div style="background:#f4f8fa;border:1px solid #dce5ea;border-radius:12px;padding:8px;margin-top:8px">
+          <svg id="ceilingPlan" viewBox="0 0 600 420" role="img" style="width:100%;height:auto;display:block"></svg>
+        </div>
+      </div>
 
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js');
-  });
-}
-</script>
-</body>
-</html>
+      <div class="card">
+        <h2 data-i18n="view3dTitle">معاينة السقف ثلاثية الأبعاد</h2>
+        <div class="grid">
+          <div><label data-i18n="spotsLabel">عدد السبوتات</label><input id="spotCount" type="number" min="0" max="30" value="6"></div>
+          <div>
+            <label data-i18n="ledColorLabel">لون إضاءة LED</label>
+            <select id="ledColor">
+              <option value="#19a875" data-i18n="colGreen">أخضر</option>
+              <option value="#f59e0b" data-i18n="colAmber">أصفر دافئ</option>
+              <option value="#60a5fa" data-i18n="colBlue">أزرق</option>
+              <option value="#e5e7eb" data-i18n="colWhite">أبيض</option>
+            </select>
+          </div>
+          <div class="full check-row">
+            <input id="showLed3d" type="checkbox" checked>
+            <label for="showLed3d" data-i18n="showLed3dLabel">إظهار شريط LED</label>
+          </div>
+        </div>
+        <div class="preview3d-wrap">
+          <div class="preview3d"><svg id="ceiling3d" viewBox="0 0 600 420" role="img"></svg></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="f47BomTitle">كشف كميات السقف F47 (تقديري)</h2>
+        <div class="grid">
+          <div class="metric"><small data-i18n="f47CountLbl">عدد خطوط F47</small><strong id="f47count">—</strong></div>
+          <div class="metric"><small data-i18n="f47LenLbl">إجمالي طول F47</small><strong id="f47length">—</strong></div>
+          <div class="metric"><small data-i18n="hangCountLbl">عدد Suspentes</small><strong id="hangcount">—</strong></div>
+          <div class="metric"><small data-i18n="railLenLbl">Rails محيطية</small><strong id="railLength">—</strong></div>
+          <div class="metric"><small data-i18n="boardsLbl">ألواح BA13</small><strong id="boardCount">—</strong></div>
+          <div class="metric"><small data-i18n="geoAreaLbl">المساحة حسب الأبعاد</small><strong id="geoArea">—</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- قسم السبيغة (الدهان) -->
+    <div id="panel-paint" class="hidden">
+      <div class="card">
+        <h2 data-i18n="paintTitle">حاسبة السبيغة (الدهان / الطلاء)</h2>
+        <div class="grid">
+          <div><label data-i18n="paintWallAreaLbl">مساحة الجدران (م²)</label><input id="paintWalls" type="number" min="0" step=".1" value="120"></div>
+          <div><label data-i18n="paintCeilAreaLbl">مساحة الأسقف (م²)</label><input id="paintCeiling" type="number" min="0" step=".1" value="50"></div>
+          <div><label data-i18n="paintOpeningsLbl">خصم أبواب ونوافذ (م²)</label><input id="paintOpenings" type="number" min="0" step=".1" value="12"></div>
+          <div><label data-i18n="paintCoatsLbl">عدد الطبقات (Couches)</label><input id="paintCoats" type="number" min="1" max="6" value="2"></div>
+          <div><label data-i18n="paintCovLbl">التغطية لكل لتر (م²/لتر)</label><input id="paintCoverage" type="number" min="1" step=".5" value="10"></div>
+          <div><label data-i18n="paintBucketLbl">سعة الدلو / العلبة (لتر)</label><input id="paintBucketSize" type="number" min="1" step="1" value="20"></div>
+          <div><label data-i18n="paintBucketPriceLbl">سعر الدلو الواحد (دج)</label><input id="paintBucketPrice" type="number" min="0" value="4500"></div>
+          <div><label data-i18n="paintLaborRateLbl">اليد العاملة للمتر المربع (دج)</label><input id="paintLaborRate" type="number" min="0" value="350"></div>
+        </div>
+        <div class="grid" style="margin-top:12px">
+          <div class="metric"><small data-i18n="paintNetAreaLbl">المساحة الصافية للدهان</small><strong id="paintNetArea">0 م²</strong></div>
+          <div class="metric"><small data-i18n="paintLitersLbl">الكمية التقديرية باللتر</small><strong id="paintLiters">0 لتر</strong></div>
+          <div class="metric"><small data-i18n="paintBucketsLbl">عدد الدلاء المطلوبة</small><strong id="paintBuckets">0</strong></div>
+          <div class="metric"><small data-i18n="paintLaborLbl">أجرة السبيغ</small><strong id="paintLaborOut">0 دج</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- قسم بناء المنازل -->
+    <div id="panel-house" class="hidden">
+      <div class="card">
+        <h2 data-i18n="houseTitle">حاسبة بناء المنازل (الهيكل / Gros Œuvre)</h2>
+        <div class="grid">
+          <div><label data-i18n="houseAreaLbl">مساحة الطابق / البناء (م²)</label><input id="houseArea" type="number" min="0" step="1" value="100"></div>
+          <div><label data-i18n="houseFloorsLbl">عدد الطوابق</label><input id="houseFloors" type="number" min="1" max="10" value="1"></div>
+          <div><label data-i18n="houseWallLenLbl">إجمالي طول الجدران للطابق (م.ط)</label><input id="houseWallLen" type="number" min="0" step="1" value="80"></div>
+          <div><label data-i18n="houseWallHLbl">ارتفاع الجدار (م)</label><input id="houseWallH" type="number" min="1" step=".1" value="3"></div>
+          <div><label data-i18n="houseConcRateLbl">الخرسانة لكل م² بناء (م³)</label><input id="houseConcFactor" type="number" min="0" step=".05" value="0.35"></div>
+          <div><label data-i18n="houseSteelFactorLbl">حديد التسليح لكل م³ خرسانة (كغ)</label><input id="houseSteelFactor" type="number" min="0" step="5" value="90"></div>
+          <div><label data-i18n="houseBlockPerM2Lbl">عدد البلوك / الآجر لكل م² جدار</label><input id="houseBlockPerM2" type="number" min="1" step="0.5" value="12.5"></div>
+          <div><label data-i18n="houseCementPerM3Lbl">أكياس الإسمنت لكل م³ خرسانة</label><input id="houseCementPerM3" type="number" min="0" step="0.5" value="7"></div>
+          <div><label data-i18n="houseMatRateLbl">تكلفة المواد التقديرية للمتر (دج/م²)</label><input id="houseMatRate" type="number" min="0" value="22000"></div>
+          <div><label data-i18n="houseLaborRateLbl">أجرة البناء للمتر (دج/م²)</label><input id="houseLaborRate" type="number" min="0" value="11000"></div>
+        </div>
+        <div class="grid-3" style="margin-top:12px">
+          <div class="metric"><small data-i18n="houseTotalAreaLbl">إجمالي المساحة المبنية</small><strong id="houseTotalArea">0 م²</strong></div>
+          <div class="metric"><small data-i18n="houseConcLbl">الخرسانة التقديرية</small><strong id="houseConcrete">0 م³</strong></div>
+          <div class="metric"><small data-i18n="houseSteelLbl">حديد التسليح</small><strong id="houseSteel">0 كغ</strong></div>
+          <div class="metric"><small data-i18n="houseBlocksLbl">البلوك / الآجر</small><strong id="houseBlocks">0</strong></div>
+          <div class="metric"><small data-i18n="houseCementLbl">أكياس الإسمنت (50 كغ)</small><strong id="houseCement">0</strong></div>
+          <div class="metric"><small data-i18n="houseLaborOutLbl">أجرة اليد العاملة</small><strong id="houseLaborOut">0 دج</strong></div>
+        </div>
+        <p class="note" data-i18n="houseNote">تقديرات أولية مبسطة لأعمال الهيكل؛ تُراجع مع دراسة هندسية (Bureau d'études) قبل التنفيذ.</p>
+      </div>
+    </div>
+
+    <!-- ملخص التكلفة المشترك -->
+    <div class="card">
+      <h2 data-i18n="summaryTitle">ملخص التكلفة</h2>
+      <div class="grid">
+        <div class="metric"><small data-i18n="matCostLbl">تكلفة المواد مع الهدر</small><strong id="materialsCost">0 دج</strong></div>
+        <div class="metric"><small data-i18n="laborCostLbl">اليد العاملة</small><strong id="laborCost">0 دج</strong></div>
+        <div class="metric"><small data-i18n="profitCostLbl">الربح الإضافي</small><strong id="profitCost">0 دج</strong></div>
+        <div class="metric"><small data-i18n="mainQtyLbl">المساحة / الكمية الأساسية</small><strong id="areaOut">0</strong></div>
+      </div>
+      <h3 data-i18n="grandTotalLbl">السعر المقترح للزبون</h3>
+      <div class="total" id="grandTotal">0 دج</div>
+      <div class="actions">
+        <button type="button" class="btn green" id="save" data-i18n="saveBtn">حفظ المشروع</button>
+        <button type="button" class="btn secondary" id="share" data-i18n="copyQuoteBtn">نسخ عرض السعر</button>
+        <button type="button" class="btn secondary" id="printBtn" data-i18n="printBtn">طباعة / PDF</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="materials" class="hidden">
+    <div class="card">
+      <h2 data-i18n="priceBookTitle">دفتر أسعار المواد</h2>
+      <p class="note" data-i18n="priceBookNote">أدخل أسعار القطع والمواد عندك بالدينار الجزائري. تُحفظ محلياً على جهازك.</p>
+      <div class="grid" id="priceFields"></div>
+      <button type="button" class="btn" id="savePrices" data-i18n="savePricesBtn">حفظ الأسعار</button>
+    </div>
+    <div class="card">
+      <h2 data-i18n="matListTitle">قائمة المواد المعتادة</h2>
+      <div id="materialList"></div>
+    </div>
+  </section>
+
+  <section id="projects" class="hidden">
+    <div class="card">
+      <h2 data-i18n="savedProjectsTitle">المشاريع المحفوظة</h2>
+      <div id="projectList"></div>
+      <div class="actions" style="margin-top:10px">
+        <button type="button" class="btn secondary" id="export" data-i18n="exportBtn">تصدير نسخة احتياط
