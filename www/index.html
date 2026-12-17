@@ -2,384 +2,127 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111111">
-<title>PRO BUILD 3D</title>
+<meta name="theme-color" content="#111111"><meta name="description" content="حاسبة جميع تخصصات البناء في الجزائر">
 <link rel="manifest" href="manifest.webmanifest">
+<title>PRO BUILD 3D</title>
 <style>
-:root{
---navy:#0b0b0b;
---blue:#d4af37;
---bg:#111111;
---card:#1c1c1c;
---muted:#b8b0a0;
---line:#514326;
---green:#d4af37;
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,"Noto Sans Arabic",sans-serif;background:var(--bg);color:#f5f0e5}
-header{
-background:linear-gradient(135deg,#050505 0%,#17130b 55%,#30230c 100%);
-color:#e3bd62;
-padding:25px 18px 30px;
-border-bottom:2px solid #d4af37;
-border-radius:0 0 24px 24px;
-box-shadow:0 5px 22px rgba(212,175,55,.15);
-}
+:root{--navy:#0b0b0b;--blue:#d4af37;--bg:#111111;--card:#1c1c1c;--muted:#b8b0a0;--line:#514326;--green:#d4af37}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Arabic",sans-serif;background:var(--bg);color:#172b3a}
+header{background:linear-gradient(135deg,var(--navy),var(--blue));color:white;padding:22px 18px 28px;border-radius:0 0 22px 22px}
 header h1{margin:0 0 7px;font-size:25px}header p{margin:0;color:#d8eaf1;font-size:14px}
 main{max-width:760px;margin:auto;padding:14px}
 nav{display:flex;gap:8px;overflow:auto;margin:0 0 14px}
-nav button{
-white-space:nowrap;
-border:1px solid #6b5728;
-background:#202020;
-border-radius:12px;
-padding:11px 14px;
-color:#e0bd65;
-font-weight:bold;
-transition:all .2s;
-}
-nav button.active{
-background:linear-gradient(135deg,#d4af37,#9e7922);
-color:#111111;
-border-color:#d4af37;
-box-shadow:0 4px 12px rgba(212,175,55,.25);
-}
-.card{
-background:linear-gradient(145deg,#242424,#171717);
-border:1px solid #806727;
-border-radius:18px;
-padding:16px;
-margin-bottom:13px;
-box-shadow:0 5px 18px rgba(0,0,0,.35);
-}
-.card h2{
-color:#d4af37;
-}h2{font-size:18px;margin:0 0 14px;color:#d4af37}h3{font-size:15px;margin:14px 0 8px}
+nav button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:12px;padding:11px 14px;color:var(--navy);font-weight:bold}
+nav button.active{background:var(--navy);color:white}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:13px;box-shadow:0 3px 12px #193b4b0a}
+h2{font-size:18px;margin:0 0 14px;color:var(--navy)}h3{font-size:15px;margin:14px 0 8px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label{font-size:13px;color:var(--muted);display:block;margin-bottom:5px}
-input,select,textarea{
-width:100%;
-padding:12px;
-border:1px solid #6b5728;
-border-radius:10px;
-background:#242424;
-font-size:16px;
-color:#f5f0e5;
-box-sizing:border-box;
-outline:none;
-}
-input:focus,select:focus,textarea:focus{
-border-color:#d4af37;
-box-shadow:0 0 0 2px rgba(212,175,55,.15);
-}
-.full{grid-column:1/-1}.btn{border:0;background:var(--blue);color:#111111;padding:13px 16px;border-radius:11px;font-weight:bold;font-size:15px;width:100%;margin-top:10px}
-.btn.secondary{
-background:#292929;
-color:#d4af37;
-border:1px solid #806727;
-}
-.btn.green{
-background:linear-gradient(135deg,#d4af37,#a98224);
-color:#111111;
-border:1px solid #d4af37;
-}
-.btn.secondary:active,.btn.green:active{
-transform:scale(.97);
-}
-.metric{
-background:linear-gradient(145deg,#292929,#191919);
-padding:14px;
-border-radius:13px;
-border:1px solid #806727;
-box-shadow:0 3px 12px rgba(0,0,0,.25);
-}
-.metric small{
-color:#c2bdaF;
-}
-.metric strong{
-display:block;
-
-font-size:21px;
-margin-top:5px;
-color:#d4af37;
-}
-
-table{
-width:100%;
-border-collapse:collapse;
-font-size:14px;
-}
-td,th{
-padding:10px 5px;
-border-bottom:1px solid var(--line);
-text-align:right;
-}
-th{color:var(--muted)}
-
-.total{
-font-size:25px;
-color:var(--green);
-font-weight:bold;
-}
-.note{
-font-size:12px;
-color:var(--muted);
-line-height:1.7;
-}
-.hidden{display:none}
-.actions{display:flex;gap:8px}
-.actions button{flex:1}
-
-.project{
-border:1px solid var(--line);
-border-radius:12px;
-padding:12px;
-margin-top:8px;
-}
-
-.preview3d-wrap{
-height:300px;
-overflow:hidden;
-background:linear-gradient(145deg,#292929,#111111);
-border:1px solid #806727;
-border-radius:14px;
-display:flex;
-align-items:center;
-justify-content:center;
-margin-top:12px;
-perspective:900px;
-}
-.preview3d{
-width:82%;
-transform:rotateX(52deg) rotateZ(-28deg) scale(.9);
-transform-style:preserve-3d;
-filter:drop-shadow(18px 24px 8px rgba(212,175,55,.2));
-}
-#ceiling3d{
-width:100%;
-height:auto;
-display:block;
-overflow:visible;
-}
-#ceiling3d .spot{
-fill:#fff3a6;
-stroke:#b7791f;
-stroke-width:3;
-filter:drop-shadow(0 0 7px #fbbf24);
-}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;color:#172b3a}
+.full{grid-column:1/-1}.btn{border:0;background:var(--blue);color:white;padding:13px 16px;border-radius:11px;font-weight:bold;font-size:15px;width:100%;margin-top:10px}
+.btn.secondary{background:#e8f0f4;color:var(--navy)}.btn.green{background:var(--green)}
+.metric{background:#eef6f8;padding:13px;border-radius:12px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:20px;margin-top:5px;color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 5px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted)}
+.total{font-size:25px;color:var(--green);font-weight:bold}
+.note{font-size:12px;color:var(--muted);line-height:1.7}
+.hidden{display:none}.actions{display:flex;gap:8px}.actions button{flex:1}
+.project{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+.preview3d-wrap{height:300px;overflow:hidden;background:linear-gradient(145deg,#eaf1f5,#dbe6ec);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-top:12px;perspective:900px}
+.preview3d{width:82%;transform:rotateX(52deg) rotateZ(-28deg) scale(.9);transform-style:preserve-3d;filter:drop-shadow(18px 24px 8px #17384a33)}
+#ceiling3d{width:100%;height:auto;display:block;overflow:visible}
+#ceiling3d .spot{fill:#fff3a6;stroke:#b7791f;stroke-width:3;filter:drop-shadow(0 0 7px #fbbf24)}
 #ceiling3d .spot-core{fill:#f59e0b}
-#ceiling3d .ledline{
-fill:none;
-stroke-width:8;
-stroke-linecap:round;
-filter:drop-shadow(0 0 7px currentColor);
-}
+#ceiling3d .ledline{fill:none;stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 7px currentColor)}
+@media(max-width:430px){.preview3d-wrap{height:240px}.preview3d{width:88%}}
 
-@media(max-width:430px){
-.preview3d-wrap{height:240px}
-.preview3d{width:88%}
-.grid{grid-template-columns:1fr 1fr}
-header h1{font-size:22px}
-}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}header h1{font-size:22px}}
 
-.service-grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:13px;
-}
-
-.service-card{
-border:1px solid #806727;
-border-radius:18px;
-overflow:hidden;
-background:linear-gradient(145deg,#252525,#151515);
-padding:0;
-text-align:right;
-color:#f5f0e5;
-cursor:pointer;
-min-width:0;
-box-shadow:0 5px 16px rgba(0,0,0,.35);
-transition:transform .25s,box-shadow .25s,border-color .25s;
-}
-.service-card:active{transform:scale(.97)}
-.service-card.active{
-outline:0;
-border:2px solid #d4af37;
-box-shadow:0 0 16px rgba(212,175,55,.25);
-}
-.service-art{
-height:155px;
-display:flex;
-align-items:center;
-justify-content:center;
-background:linear-gradient(135deg,#292929,#151515);
-overflow:hidden;
-border-bottom:1px solid #806727;
-position:relative;
-}
-.service-art img{
-width:100%;
-height:100%;
-object-fit:cover;
-display:block;
-transition:transform .4s;
-}
-.service-card:hover .service-art img{
-transform:scale(1.06);
-}
-.service-card b{
-display:block;
-padding:11px 12px 3px;
-font-size:14px;
-line-height:1.5;
-color:#d4af37;
-}
-.service-card small{
-display:block;
-padding:0 12px 12px;
-color:#c2bda0;
-font-size:12px;
-line-height:1.6;
-min-height:38px;
-}
-
-.invoice{
-border:1px solid var(--line);
-border-radius:12px;
-padding:12px;
-margin:9px 0;
-}
-
-@media(min-width:600px){
-.service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-
-.library-tools{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:9px;
-margin:12px 0;
-}
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.service-card{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff;padding:0;text-align:right;color:var(--navy);cursor:pointer;box-shadow:0 3px 10px #193b4b0a}
+.service-card.active{outline:3px solid #176b87}
+.service-art{height:112px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#dcecf2,#edf4f6);overflow:hidden}.service-art img{width:100%;height:100%;object-fit:cover;display:block}
+.service-card b{display:block;padding:11px 12px 3px;font-size:14px}
+.service-card small{display:block;padding:0 12px 12px;color:var(--muted);font-size:11px}
+.invoice{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
+@media(min-width:600px){.service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.library-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
 .library-tools .full{grid-column:1/-1}
-
-.settings-row{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:14px;
-padding:12px 0;
-border-bottom:1px solid var(--line);
-}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .settings-row select{max-width:190px}
+body[data-theme="dark"]{--bg:#101a22;--card:#182630;--muted:#a9bac5;--line:#30434f;color:#edf4f7}
+body[data-theme="dark"] .card,body[data-theme="dark"] .service-card{background:var(--card);color:#edf4f7}
+body[data-theme="dark"] input,body[data-theme="dark"] select{background:#223541;color:#edf4f7;border-color:#405663}
+body[data-theme="dark"] nav button{background:#223541;color:#edf4f7;border-color:#405663}
+body[data-theme="dark"] nav button.active{background:#176b87;color:white}
+body[data-theme="dark"] .metric{background:#223541}
+body[data-theme="dark"] .metric strong,body[data-theme="dark"] h2{color:#d9edf5}
+body[data-theme="dark"] .service-art{background:linear-gradient(135deg,#263c49,#1c303b)}
+@media(max-width:430px){.library-tools{grid-template-columns:1fr}.library-tools .full{grid-column:auto}.settings-row{align-items:flex-start;flex-direction:column}.settings-row select{max-width:none}}
+@media print{header,nav,#calc,#materials,#projects,#settings,#help,#serviceCards,#tradeCalculator,#tradeInvoices,#tradeExport,.actions{display:none!important}#services{display:block!important}.card{box-shadow:none;border:0}body{background:#fff}}
 
-body[data-theme="dark"]{
---navy:#0b0b0b;
---blue:#d4af37;
---bg:#111111;
---card:#1c1c1c;
---muted:#b8b0a0;
---line:#514326;
---green:#d4af37;
-color:#f5f0e5;
-}
-body[data-theme="dark"] .card,
-body[data-theme="dark"] .service-card{
-background:linear-gradient(145deg,#242424,#171717);
-color:#f5f0e5;
-}
-body[data-theme="dark"] input,
-body[data-theme="dark"] select,
-body[data-theme="dark"] textarea{
-background:#242424;
-color:#f5f0e5;
-border-color:#6b5728;
-}
-body[data-theme="dark"] nav button{
-background:#202020;
-color:#e0bd65;
-border-color:#6b5728;
-}
-body[data-theme="dark"] nav button.active{
-background:linear-gradient(135deg,#d4af37,#9e7922);
-color:#111111;
-}
-body[data-theme="dark"] .metric{
-background:linear-gradient(145deg,#292929,#191919);
-}
-body[data-theme="dark"] .metric strong,
-body[data-theme="dark"] h2{
-color:#d4af37;
-}
-body[data-theme="dark"] .service-art{
-background:linear-gradient(135deg,#292929,#151515);
-}
 
-@media(max-width:430px){
-.library-tools{grid-template-columns:1fr}
-.library-tools .full{grid-column:auto}
-.settings-row{
-align-items:flex-start;
-flex-direction:column;
-}
-.settings-row select{max-width:none}
-}
-
-@media print{
-header,nav,#calc,#materials,#projects,#settings,#help,
-#serviceCards,#tradeCalculator,#tradeInvoices,#tradeExport,
-.actions{display:none!important}
-#services{display:block!important}
-.card{box-shadow:none;border:0}
-body{background:#fff}
-}
-
+/* BA13 PRO DZ — Professional library design */
+.service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.service-card{border:1px solid var(--line);border-radius:18px;min-width:0;transition:transform .18s,border-color .18s,box-shadow .18s}
+.service-card:active{transform:scale(.97)}
+.service-card.active{outline:0;border:2px solid var(--blue);box-shadow:0 5px 18px #176b8728}
+.service-art{height:132px;position:relative;background:linear-gradient(145deg,#e1edf2,#f5f8fa)}
+.service-art img{object-fit:cover;transition:transform .25s}
+.service-card:active .service-art img{transform:scale(1.04)}
+.service-card b{font-size:14px;line-height:1.5;padding:12px 12px 4px}
+.service-card small{font-size:12px;line-height:1.6;min-height:38px}
 #services>.card:first-child{border-radius:20px}
 #serviceSearch,#serviceCategory{border-radius:13px}
-  
-
 #tradeCalculator,#tradeResult{border-radius:20px}
 nav{padding:3px 1px 8px;scrollbar-width:thin}
 nav button{border-radius:14px;transition:background .2s}
+.metric{border:1px solid #dce9ee}
+body[data-theme="dark"] .metric{border-color:#30434f}
+body[data-theme="dark"] .service-card{border-color:#30434f}
+body[data-theme="dark"] .service-card.active{border-color:#55b5d0}
+body[data-theme="dark"] .service-art{background:linear-gradient(145deg,#263c49,#1c303b)}
+@media(min-width:520px){.service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.service-art{height:145px}}
 
-.metric{border:1px solid #806727}
-body[data-theme="dark"] .metric{border-color:#806727}
-body[data-theme="dark"] .service-card{border-color:#806727}
-body[data-theme="dark"] .service-card.active{border-color:#d4af37}
-body[data-theme="dark"] .service-art{background:linear-gradient(145deg,#292929,#151515)}
 
-@media(min-width:520px){
-.service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.service-art{height:145px}
-}
+/* PRO BUILD 3D — black and gold identity */
+body{background:#111;color:#eee}
+header{background:linear-gradient(135deg,#050505 0%,#17130b 55%,#30230c 100%);color:#e3bd62;padding:25px 18px 30px;border-bottom:2px solid #d4af37;border-radius:0 0 24px 24px;box-shadow:0 5px 22px rgba(212,175,55,.15)}
+header p{color:#c9b77e}
+nav button{background:#1c1c1c;color:#e3bd62;border:1px solid #806727}
+nav button.active{background:#d4af37;color:#111}
+.card{background:#1c1c1c;border-color:#514326;color:#eee}
+h2,.metric strong{color:#d4af37}
+label,.note,.metric small{color:#b8b0a0}
+input,select{background:#111;color:#eee;border-color:#806727}
+.btn{background:#d4af37;color:#111}
+.btn.secondary{background:#302713;color:#e3bd62}
+.btn.green{background:#d4af37;color:#111}
+.metric{background:#211c10;border:1px solid #806727}
+.total{color:#d4af37}
+.project,.invoice{border-color:#514326}
+.preview3d-wrap{background:linear-gradient(145deg,#252016,#111);border:1px solid #806727}
+.service-card{background:#1c1c1c;color:#eee;border-color:#514326}
+.service-card.active{border:2px solid #d4af37;box-shadow:0 5px 18px #d4af3728}
+.service-art{background:linear-gradient(135deg,#292315,#17130b)}
+.service-card small{color:#c9b77e}
+body[data-theme="dark"]{--bg:#111;--card:#1c1c1c;--muted:#b8b0a0;--line:#514326}
+body[data-theme="dark"] .card,body[data-theme="dark"] .service-card{background:#1c1c1c;color:#eee}
+body[data-theme="dark"] input,body[data-theme="dark"] select{background:#111;color:#eee;border-color:#806727}
+body[data-theme="dark"] nav button{background:#1c1c1c;color:#e3bd62;border-color:#806727}
+body[data-theme="dark"] nav button.active{background:#d4af37;color:#111}
+body[data-theme="dark"] .metric{background:#211c10;border-color:#806727}
+body[data-theme="dark"] .metric strong,body[data-theme="dark"] h2{color:#d4af37}
+body[data-theme="dark"] .service-art{background:linear-gradient(135deg,#292315,#17130b)}
+.settings-row{border-color:#514326}
 
 </style>
 </head>
 <body>
-<header>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-<div>
-<h1>PRO BUILD 3D</h1>
-<p>حاسبة جميع تخصصات البناء — الجزائر</p>
-</div>
-<label style="color:#e3bd62;min-width:115px">اللغة / Langue / Language
-<select id="languageSelect" aria-label="Language" style="margin-top:5px">
-<option value="ar">العربية</option>
-<option value="fr">Français</option>
-<option value="en">English</option>
-</select>
-</label>
-</div>
-</header>
+<header><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h1>PRO BUILD 3D</h1><p>حاسبة جميع تخصصات البناء — الجزائر</p></div><label style="color:white;min-width:115px">اللغة / Langue / Language<select id="languageSelect" aria-label="Language" style="margin-top:5px"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></label></div></header>
 <main>
 <nav>
-<button class="active" data-tab="calc">BA13</button>
-<button data-tab="services">مكتبة الأعمال</button>
-<button data-tab="materials">المواد</button>
-<button data-tab="projects">مشاريعي</button>
-<button data-tab="settings">الإعدادات</button>
-<button data-tab="help">مساعدة</button>
+<button class="active" data-tab="calc">BA13</button><button data-tab="services">مكتبة الأعمال</button><button data-tab="materials">المواد</button><button data-tab="projects">مشاريعي</button><button data-tab="settings">الإعدادات</button><button data-tab="help">مساعدة</button>
 </nav>
-
 <section id="calc">
 <div class="card">
 <h2>معلومات المشروع</h2>
@@ -389,6 +132,7 @@ body[data-theme="dark"] .service-art{background:linear-gradient(145deg,#292929,#
 <div><label>المساحة (م²)</label><input id="area" type="number" min="0" step=".1" value="50"></div>
 <div><label>سعر المواد للمتر (دج)</label><input id="matRate" type="number" min="0" value="1800"></div>
 <div><label>سعر اليد العاملة للمتر (دج)</label><input id="laborRate" type="number" min="0" value="800"></div>
+
 <div><label>ربح إضافي (%)</label><input id="profit" type="number" min="0" value="0"></div>
 <div><label>طول الغرفة (م)</label><input id="roomL" type="number" min="0" step=".1" value="5"></div>
 <div><label>عرض الغرفة (م)</label><input id="roomW" type="number" min="0" step=".1" value="4"></div>
@@ -399,7 +143,6 @@ body[data-theme="dark"] .service-art{background:linear-gradient(145deg,#292929,#
 </div>
 <button class="btn" id="calculate">احسب المشروع</button>
 </div>
-
 <div class="card">
 <h2>ديكور السقف: مربعات ومستطيلات وLED</h2>
 <p class="note">أدخل عدد الأشكال وأبعادها. الحساب يعطي أطوال المحيطات التقديرية للبروفيل/الديكور وشريط LED.</p>
@@ -409,6 +152,7 @@ body[data-theme="dark"] .service-art{background:linear-gradient(145deg,#292929,#
 <div><label>عرض المستطيل (م)</label><input id="rectW" type="number" min="0" step=".1" value="2"></div>
 <div><label>عدد المربعات</label><input id="squareCount" type="number" min="0" value="0"></div>
 <div><label>طول ضلع المربع (م)</label><input id="squareSide" type="number" min="0" step=".1" value="1"></div>
+
 <div class="full"><label>سعر متر LED (دج) — اختياري</label><input id="ledRate" type="number" min="0" value="0"></div>
 </div>
 <div class="grid" style="margin-top:12px">
@@ -418,16 +162,7 @@ body[data-theme="dark"] .service-art{background:linear-gradient(145deg,#292929,#
 <div class="metric"><small>تكلفة LED التقديرية</small><strong id="ledCost">0 دج</strong></div>
 </div>
 </div>
-
-<div class="card">
-<h2>مخطط السقف التفاعلي</h2>
-<p class="note">يتحدث الرسم عند تغيير أبعاد الغرفة ومسافات F47 والديكور. الرسم توضيحي وليس مخطط تنفيذ هندسي.</p>
-<div style="background:#1c1c1c;border:1px solid #806727;border-radius:12px;padding:8px">
-<svg id="ceilingPlan" viewBox="0 0 600 420" role="img" aria-label="مخطط السقف" style="width:100%;height:auto;display:block"></svg>
-</div>
-<p class="note">الأزرق: حدود الغرفة — البرتقالي: خطوط F47 — الأخضر المتقطع: مسار LED — الرمادي: أشكال الديكور.</p>
-</div>
-
+<div class="card"><h2>مخطط السقف التفاعلي</h2><p class="note">يتحدث الرسم عند تغيير أبعاد الغرفة ومسافات F47 والديكور. الرسم توضيحي وليس مخطط تنفيذ هندسي.</p><div style="background:#f4f8fa;border:1px solid #dce5ea;border-radius:12px;padding:8px"><svg id="ceilingPlan" viewBox="0 0 600 420" role="img" aria-label="مخطط السقف" style="width:100%;height:auto;display:block"></svg></div><p class="note">الأزرق: حدود الغرفة — البرتقالي: خطوط F47 — الأخضر المتقطع: مسار LED — الرمادي: أشكال الديكور.</p></div>
 <div class="card">
 <h2>معاينة السقف ثلاثية الأبعاد</h2>
 <p class="note">معاينة منظور ثلاثية الأبعاد مبسطة تساعدك تتخيل توزيع الديكور والإنارة. ليست نموذج CAD ولا مخطط تنفيذ.</p>
@@ -436,14 +171,9 @@ body[data-theme="dark"] .service-art{background:linear-gradient(145deg,#292929,#
 <div><label>لون إضاءة LED</label><select id="ledColor"><option value="#19a875">أخضر</option><option value="#f59e0b">أصفر دافئ</option><option value="#60a5fa">أزرق</option><option value="#e5e7eb">أبيض</option></select></div>
 <div class="full"><label><input id="showLed3d" type="checkbox" checked style="width:auto;vertical-align:middle"> إظهار شريط LED</label></div>
 </div>
-<div class="preview3d-wrap">
-<div class="preview3d">
-<svg id="ceiling3d" viewBox="0 0 600 420" role="img" aria-label="معاينة منظور ثلاثي الأبعاد للسقف"></svg>
-</div>
-</div>
+<div class="preview3d-wrap"><div class="preview3d"><svg id="ceiling3d" viewBox="0 0 600 420" role="img" aria-label="معاينة منظور ثلاثي الأبعاد للسقف"></svg></div></div>
 <p class="note">الدوائر الصفراء تمثل السبوتات. غيّر العدد أو أبعاد الغرفة والديكور لمعاينة التوزيع. مواقع السبوتات موزعة تلقائياً بشكل تقريبي.</p>
 </div>
-
 <div class="card">
 <h2>ملخص التكلفة</h2>
 <div class="grid">
@@ -452,15 +182,10 @@ body[data-theme="dark"] .service-art{background:linear-gradient(145deg,#292929,#
 <div class="metric"><small>الربح الإضافي</small><strong id="profitCost">0 دج</strong></div>
 <div class="metric"><small>المساحة</small><strong id="areaOut">0 م²</strong></div>
 </div>
-<h3>السعر المقترح للزبون</h3>
-<div class="total" id="grandTotal">0 دج</div>
-<div class="actions">
-<button class="btn green" id="save">حفظ المشروع</button>
-<button class="btn secondary" id="share">نسخ عرض السعر</button>
-</div>
+<h3>السعر المقترح للزبون</h3><div class="total" id="grandTotal">0 دج</div>
+<div class="actions"><button class="btn green" id="save">حفظ المشروع</button><button class="btn secondary" id="share">نسخ عرض السعر</button></div>
 <p class="note">تنبيه: سعر المواد للمتر هو قيمة تدخلها أنت حسب أسعار السوق ونظام التركيب. النتائج تقديرية وليست كشف كميات هندسي.</p>
 </div>
-
 <div class="card">
 <h2>كشف كميات السقف F47 (تقديري)</h2>
 <div class="grid">
@@ -476,12 +201,11 @@ body[data-theme="dark"] .service-art{background:linear-gradient(145deg,#292929,#
 </section>
 
 <section id="services" class="hidden">
-<div class="card">
-<h2>مكتبة الأعمال</h2>
-<p class="note">فهرس تخصصات البناء والتشطيب. ابحث عن العمل أو اختر تصنيفاً، ثم اضغط على التخصص لفتح حاسبته.</p>
-<div class="library-tools">
-<div class="full"><label for="serviceSearch">البحث في المكتبة</label><input id="serviceSearch" type="search" placeholder="ابحث عن تخصص مثل الكهرباء أو البلاكو"></div>
-  
+  <div class="card">
+    <h2>مكتبة الأعمال</h2>
+    <p class="note">فهرس تخصصات البناء والتشطيب. ابحث عن العمل أو اختر تصنيفاً، ثم اضغط على التخصص لفتح حاسبته.</p>
+    <div class="library-tools">
+      <div class="full"><label for="serviceSearch">البحث في المكتبة</label><input id="serviceSearch" type="search" placeholder="ابحث عن تخصص مثل الكهرباء أو البلاكو"></div>
       <div class="full"><label for="serviceCategory">تصنيف الأعمال</label><select id="serviceCategory"><option value="all">كل الأعمال</option><option value="structure">الهيكل والأساسات</option><option value="finishing">التشطيبات والديكور</option><option value="installations">التجهيزات والشبكات</option></select></div>
     </div>
     <div id="serviceCards" class="service-grid"></div>
@@ -570,110 +294,81 @@ function calc(){
  const m=Math.max(0,+$('matRate').value||0);
  const l=Math.max(0,+$('laborRate').value||0);
  const p=Math.max(0,+$('profit').value||0);
-
  const L=Math.max(0,+$('roomL').value||0);
  const W=Math.max(0,+$('roomW').value||0);
  const fs=Math.max(0,+$('f47space').value||0);
  const hs=Math.max(0,+$('hangspace').value||0);
  const bL=Math.max(0,+$('boardL').value||0);
  const bW=Math.max(0,+$('boardW').value||0);
-
- const mc=a*m;
- const lc=a*l;
-
+ const mc=a*m, lc=a*l;
  const lines=(W>0&&fs>0)?Math.ceil(W/(fs/100))+1:0;
  const fLen=lines*L;
- const hangers=(L>0&&hs>0&&lines>0)
-   ?lines*(Math.ceil(L/(hs/100))+1):0;
-
+ const hangers=(L>0&&hs>0&&lines>0)?lines*(Math.ceil(L/(hs/100))+1):0;
  const perimeter=2*(L+W);
- const boards=(L>0&&W>0&&bL>0&&bW>0)
-   ?Math.ceil((L*W)/(bL*bW)):0;
-
+ const boards=(L>0&&W>0&&bL>0&&bW>0)?Math.ceil((L*W)/(bL*bW)):0;
  const rc=Math.max(0,+$('rectCount').value||0);
  const rL=Math.max(0,+$('rectL').value||0);
  const rW=Math.max(0,+$('rectW').value||0);
  const sc=Math.max(0,+$('squareCount').value||0);
  const ss=Math.max(0,+$('squareSide').value||0);
  const lr=Math.max(0,+$('ledRate').value||0);
-
- const rp=rc*2*(rL+rW);
- const sp=sc*4*ss;
- const led=rp+sp;
- const ledc=led*lr;
-
- const baseCost=mc+lc+ledc;
- const pc=baseCost*p/100;
- const total=baseCost+pc;
-
- last={
-  client:$('client').value||'مشروع بلاكو',
-  kind:$('kind').selectedOptions[0].text,
-  area:a,
-  materials:mc,
-  labor:lc,
-  profit:pc,
-  ledCost:ledc,
-  total:total,
-  f47Lines:lines,
-  f47Length:fLen,
-  hangers:hangers,
-  perimeter:perimeter,
-  boards:boards,
-  rectPerimeter:rp,
-  squarePerimeter:sp,
-  ledLength:led
- };
-
+ const rp=rc*2*(rL+rW), sp=sc*4*ss, led=rp+sp, ledc=led*lr;
+ const baseCost=mc+lc+ledc, pc=baseCost*p/100, total=baseCost+pc;
+ last={client:$('client').value||'مشروع بلاكو',kind:$('kind').selectedOptions[0].text,area:a,materials:mc,labor:lc,profit:pc,ledCost:ledc,total:total,f47Lines:lines,f47Length:fLen,hangers:hangers,perimeter:perimeter,boards:boards,rectPerimeter:rp,squarePerimeter:sp,ledLength:led};
  $('rectPerim').textContent=rp.toFixed(1)+' م';
  $('squarePerim').textContent=sp.toFixed(1)+' م';
  $('ledLength').textContent=led.toFixed(1)+' م';
  $('ledCost').textContent=money(ledc);
-
  $('materialsCost').textContent=money(mc);
  $('laborCost').textContent=money(lc);
  $('profitCost').textContent=money(pc);
  $('areaOut').textContent=a+' م²';
  $('grandTotal').textContent=money(total);
-
  $('f47count').textContent=lines+' خط';
  $('f47length').textContent=fLen.toFixed(1)+' م';
  $('hangcount').textContent=hangers+' حبة';
  $('railLength').textContent=perimeter.toFixed(1)+' م';
  $('boardCount').textContent=boards+' لوح';
  $('geoArea').textContent=(L*W).toFixed(2)+' م²';
-
  renderPlan();
  render3D();
 }
 
 function render3D(){
- const svg=$('ceiling3d'); if(!svg)return;
- const L=Math.max(.1,+$('roomL').value||5), W=Math.max(.1,+$('roomW').value||4);
- const rc=Math.min(8,Math.max(0,+$('rectCount').value||0)), rw=Math.max(0,+$('rectL').value||0), rh=Math.max(0,+$('rectW').value||0);
- const sc=Math.min(8,Math.max(0,+$('squareCount').value||0)), ss=Math.max(0,+$('squareSide').value||0);
+ const svg=$('ceiling3d');
+ if(!svg)return;
+ const L=Math.max(.1,+$('roomL').value||5);
+ const W=Math.max(.1,+$('roomW').value||4);
+ const rc=Math.min(8,Math.max(0,+$('rectCount').value||0));
+ const rw=Math.max(0,+$('rectL').value||0);
+ const rh=Math.max(0,+$('rectW').value||0);
+ const sc=Math.min(8,Math.max(0,+$('squareCount').value||0));
+ const ss=Math.max(0,+$('squareSide').value||0);
  const spots=Math.min(30,Math.max(0,+$('spotCount').value||0));
- const color=$('ledColor')?.value||'#19a875', showLed=$('showLed3d')?.checked!==false;
- const x=75,y=55,w=450,h=300, sx=w/L, sy=h/W;
- let s=`<defs><linearGradient id="ceilingShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient></defs>
- <polygon points="${x},${y} ${x+w},${y} ${x+w},${y+h} ${x},${y+h}" fill="url(#ceilingShade)" stroke="#176b87" stroke-width="7"/>
- <polygon points="${x+12},${y+12} ${x+w-12},${y+12} ${x+w-12},${y+h-12} ${x+12},${y+h-12}" fill="none" stroke="#94a3b8" stroke-width="2"/>`;
+ const color=$('ledColor')?.value||'#19a875';
+ const showLed=$('showLed3d')?.checked!==false;
+ const x=75,y=55,w=450,h=300,sx=w/L,sy=h/W;
+ let s=`<defs><linearGradient id="ceilingShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#292929"/><stop offset="1" stop-color="#111111"/></linearGradient></defs>
+ <polygon points="${x},${y} ${x+w},${y} ${x+w},${y+h} ${x},${y+h}" fill="url(#ceilingShade)" stroke="#d4af37" stroke-width="7"/>
+ <polygon points="${x+12},${y+12} ${x+w-12},${y+12} ${x+w-12},${y+h-12} ${x+12},${y+h-12}" fill="none" stroke="#806727" stroke-width="2"/>`;
  function frame(sw,sh,index){
-   if(sw<=0||sh<=0||sw>L||sh>W)return;
-   const cols=Math.ceil(Math.sqrt(index+1)), rows=Math.ceil((index+1)/cols);
-   const cx=x+w*(index%cols+1)/(cols+1), cy=y+h*(Math.floor(index/cols)+1)/(rows+1);
-   const ww=sw*sx, hh=sh*sy, xx=Math.max(x+8,Math.min(x+w-ww-8,cx-ww/2)), yy=Math.max(y+8,Math.min(y+h-hh-8,cy-hh/2));
-   s+=`<rect x="${xx}" y="${yy}" width="${ww}" height="${hh}" fill="none" stroke="#64748b" stroke-width="5"/>`;
-   if(showLed)s+=`<rect class="ledline" x="${xx+5}" y="${yy+5}" width="${Math.max(1,ww-10)}" height="${Math.max(1,hh-10)}" stroke="${color}" rx="2"/>`;
+  if(sw<=0||sh<=0||sw>L||sh>W)return;
+  const cols=Math.ceil(Math.sqrt(index+1)),rows=Math.ceil((index+1)/cols);
+  const cx=x+w*(index%cols+1)/(cols+1),cy=y+h*(Math.floor(index/cols)+1)/(rows+1);
+  const ww=sw*sx,hh=sh*sy;
+  const xx=Math.max(x+8,Math.min(x+w-ww-8,cx-ww/2));
+  const yy=Math.max(y+8,Math.min(y+h-hh-8,cy-hh/2));
+  s+=`<rect x="${xx}" y="${yy}" width="${ww}" height="${hh}" fill="none" stroke="#d4af37" stroke-width="5"/>`;
+  if(showLed)s+=`<rect class="ledline" x="${xx+5}" y="${yy+5}" width="${Math.max(1,ww-10)}" height="${Math.max(1,hh-10)}" stroke="${color}" rx="2"/>`;
  }
  for(let i=0;i<rc;i++)frame(rw,rh,i);
  for(let i=0;i<sc;i++)frame(ss,ss,rc+i);
  for(let i=0;i<spots;i++){
-   const cols=Math.ceil(Math.sqrt(spots)), rows=Math.ceil(spots/cols);
-   const cx=x+w*(i%cols+1)/(cols+1), cy=y+h*(Math.floor(i/cols)+1)/(rows+1);
-   s+=`<circle class="spot" cx="${cx}" cy="${cy}" r="10"/><circle class="spot-core" cx="${cx}" cy="${cy}" r="4"/>`;
+  const cols=Math.ceil(Math.sqrt(spots)),rows=Math.ceil(spots/cols);
+  const cx=x+w*(i%cols+1)/(cols+1),cy=y+h*(Math.floor(i/cols)+1)/(rows+1);
+  s+=`<circle class="spot" cx="${cx}" cy="${cy}" r="10"/><circle class="spot-core" cx="${cx}" cy="${cy}" r="4"/>`;
  }
- s+=`<text x="300" y="405" text-anchor="middle" font-size="13" fill="#475569">معاينة منظور تقريبية للسقف</text>`;
+ s+=`<text x="300" y="405" text-anchor="middle" font-size="13" fill="#d4af37">PRO BUILD 3D</text>`;
  svg.innerHTML=s;
 }
 
@@ -725,247 +420,57 @@ const tradeServices=[
 ];
 let selectedTrade=tradeServices[0], tradeLast=null;
 const tradeCategory=i=>i<=4?'structure':([5,6,7,8,9,10,14].includes(i)?'finishing':'installations');
-function renderTradeCards(){
- const box=$('serviceCards');if(!box)return;
- const query=($('serviceSearch')?.value||'').trim().toLocaleLowerCase();const category=$('serviceCategory')?.value||'all';
- const matches=tradeServices.map((s,i)=>({s,i})).filter(({s,i})=>(category==='all'||tradeCategory(i)===category)&&(!query||`${s[0]} ${s[2]}`.toLocaleLowerCase().includes(query)));
- box.innerHTML=matches.length?matches.map(({s,i})=>`<button class="service-card ${selectedTrade===s?'active':''}" data-trade="${i}"><div class="service-art"><img src='services/${String(i+1).padStart(2,"0")}.svg' alt="${s[0]}" loading="lazy"></div><b>${s[0]}</b><small>${s[2]}</small></button>`).join(''):'<p class="note">لا توجد نتائج. جرّب كلمة بحث أخرى أو اختر كل الأعمال.</p>';
- box.querySelectorAll('[data-trade]').forEach(btn=>btn.onclick=()=>selectTrade(+btn.dataset.trade));
- if(typeof applyLanguage==='function' && typeof currentLanguage!=='undefined')applyLanguage(currentLanguage);
-}
-$('serviceSearch').addEventListener('input',renderTradeCards);$('serviceCategory').addEventListener('change',renderTradeCards);
-function refreshTradeHeading(){const dict=translations[currentLanguage]||{};$('tradeTitle').textContent=dict[selectedTrade[0]]||selectedTrade[0];$('tradeHint').textContent=dict[selectedTrade[2]]||selectedTrade[2];}
-function selectTrade(i){
 
 function renderTradeCards(){
  const box=$('serviceCards');
  if(!box)return;
-
  const query=($('serviceSearch')?.value||'').trim().toLocaleLowerCase();
  const category=$('serviceCategory')?.value||'all';
-
- const matches=tradeServices
-  .map((s,i)=>({s,i}))
-  .filter(({s,i})=>
-   (category==='all'||tradeCategory(i)===category)&&
-   (!query||`${s[0]} ${s[2]}`.toLocaleLowerCase().includes(query))
-  );
-
- box.innerHTML=matches.length
-  ?matches.map(({s,i})=>`
-   <button class="service-card ${selectedTrade===s?'active':''}" data-trade="${i}">
-    <div class="service-art">
-     <img src="services/${String(i+1).padStart(2,'0')}.svg"
-      alt="${s[0]}" loading="lazy">
-    </div>
-    <b>${s[0]}</b>
-    <small>${s[2]}</small>
-   </button>
-  `).join('')
-  :'<p class="note">لا توجد نتائج. جرّب كلمة بحث أخرى أو اختر كل الأعمال.</p>';
-
- box.querySelectorAll('[data-trade]').forEach(btn=>{
-  btn.onclick=()=>selectTrade(Number(btn.dataset.trade));
- });
-
- if(typeof applyLanguage==='function'&&typeof currentLanguage!=='undefined'){
-  applyLanguage(currentLanguage);
- }
+ const matches=tradeServices.map((s,i)=>({s,i})).filter(({s,i})=>(category==='all'||tradeCategory(i)===category)&&(!query||`${s[0]} ${s[2]}`.toLocaleLowerCase().includes(query)));
+ box.innerHTML=matches.length?matches.map(({s,i})=>`<button class="service-card ${selectedTrade===s?'active':''}" data-trade="${i}"><div class="service-art"><img src="services/${String(i+1).padStart(2,'0')}.svg" alt="${s[0]}" loading="lazy"></div><b>${s[0]}</b><small>${s[2]}</small></button>`).join(''):'<p class="note">لا توجد نتائج. جرّب كلمة بحث أخرى أو اختر كل الأعمال.</p>';
+ box.querySelectorAll('[data-trade]').forEach(btn=>btn.onclick=()=>selectTrade(Number(btn.dataset.trade)));
+ if(typeof applyLanguage==='function'&&typeof currentLanguage!=='undefined')applyLanguage(currentLanguage);
 }
-
 $('serviceSearch')?.addEventListener('input',renderTradeCards);
 $('serviceCategory')?.addEventListener('change',renderTradeCards);
 
-function refreshTradeHeading(){
- if(!selectedTrade)return;
-
- const dict=translations?.[currentLanguage]||{};
- $('tradeTitle').textContent=dict[selectedTrade[0]]||selectedTrade[0];
- $('tradeHint').textContent=dict[selectedTrade[2]]||selectedTrade[2];
-}
-
+function refreshTradeHeading(){const dict=translations[currentLanguage]||{};$('tradeTitle').textContent=dict[selectedTrade[0]]||selectedTrade[0];$('tradeHint').textContent=dict[selectedTrade[2]]||selectedTrade[2];}
 function selectTrade(i){
- if(!Number.isInteger(i)||!tradeServices[i])return;
-
  selectedTrade=tradeServices[i];
-
  renderTradeCards();
  refreshTradeHeading();
-
  $('tradeMeasure').value=selectedTrade[3];
  $('tradeResult').classList.add('hidden');
-
- $('tradeCalculator').scrollIntoView({
-  behavior:'smooth',
-  block:'start'
- });
+ $('tradeCalculator').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 function tradeCalculate(){
- if(!selectedTrade){
-  alert('اختر تخصصاً من مكتبة الأعمال أولاً.');
-  return null;
- }
-
+ if(!selectedTrade){alert('اختر تخصصاً من مكتبة الأعمال أولاً.');return null;}
  const mode=$('tradeMeasure').value;
-
  let qty=Number($('tradeQty').value)||0;
- const L=Number($('tradeL').value)||0;
- const W=Number($('tradeW').value)||0;
- const H=Number($('tradeH').value)||0;
-
+ const L=Number($('tradeL').value)||0,W=Number($('tradeW').value)||0,H=Number($('tradeH').value)||0;
  if(mode==='area'&&L>0&&W>0)qty=L*W;
  if(mode==='volume'&&L>0&&W>0&&H>0)qty=L*W*H;
  if(mode==='length'&&L>0)qty=L;
-
  const mr=Number($('tradeMaterialRate').value)||0;
  const lr=Number($('tradeLaborRate').value)||0;
  const expenses=Number($('tradeExpenses').value)||0;
  const pr=Number($('tradeProfitRate').value)||0;
-
- if(!Number.isFinite(qty)||qty<=0){
-  alert('أدخل كمية أو قياسات صحيحة أكبر من صفر.');
-  return null;
- }
-
- if([mr,lr,expenses,pr].some(v=>!Number.isFinite(v)||v<0)){
-  alert('تأكد من إدخال أسعار ومصاريف ونسبة ربح صحيحة.');
-  return null;
- }
-
- const materials=qty*mr;
- const labor=qty*lr;
- const cost=materials+labor+expenses;
- const profit=cost*pr/100;
- const total=cost+profit;
-
- tradeLast={
-  client:$('tradeClient').value||'زبون',
-  service:selectedTrade[0],
-  measure:mode,
-  quantity:qty,
-  materials,
-  labor,
-  expenses,
-  cost,
-  profit,
-  total,
-  date:new Date().toLocaleDateString('fr-DZ')
- };
-
- const units={
-  area:'م²',
-  volume:'م³',
-  length:'م ط',
-  count:'وحدة'
- };
-
- $('tradeOutQty').textContent=
-  qty.toLocaleString('fr-DZ',{maximumFractionDigits:2})+
-  ' '+(units[mode]||'');
-
+ if(!Number.isFinite(qty)||qty<=0){alert('أدخل كمية أو قياسات صحيحة أكبر من صفر.');return null;}
+ if([mr,lr,expenses,pr].some(v=>!Number.isFinite(v)||v<0)){alert('تأكد من إدخال أسعار ومصاريف ونسبة ربح صحيحة.');return null;}
+ const materials=qty*mr,labor=qty*lr,cost=materials+labor+expenses,profit=cost*pr/100,total=cost+profit;
+ tradeLast={client:$('tradeClient').value||'زبون',service:selectedTrade[0],measure:mode,quantity:qty,materials,labor,expenses,cost,profit,total,date:new Date().toLocaleDateString('fr-DZ')};
+ const units={area:'م²',volume:'م³',length:'م ط',count:'وحدة'};
+ $('tradeOutQty').textContent=qty.toLocaleString('fr-DZ',{maximumFractionDigits:2})+' '+(units[mode]||'');
  $('tradeOutMaterials').textContent=money(materials);
  $('tradeOutLabor').textContent=money(labor);
  $('tradeOutExpenses').textContent=money(expenses);
  $('tradeOutProfit').textContent=money(profit);
  $('tradeOutCost').textContent=money(cost);
  $('tradeOutTotal').textContent=money(total);
-
  $('tradeResult').classList.remove('hidden');
-
  return tradeLast;
 }
-  
-function renderTradeCards(){
- const box=$('serviceCards');
- if(!box)return;
-
- const query=($('serviceSearch')?.value||'').trim().toLocaleLowerCase();
- const category=$('serviceCategory')?.value||'all';
-
- const matches=tradeServices
-  .map((s,i)=>({s,i}))
-  .filter(({s,i})=>
-   (category==='all'||tradeCategory(i)===category)&&
-   (!query||`${s[0]} ${s[2]}`.toLocaleLowerCase().includes(query))
-  );
-
- box.innerHTML=matches.length
-  ?matches.map(({s,i})=>`
-   <button class="service-card ${selectedTrade===s?'active':''}" data-trade="${i}">
-    <div class="service-art">
-     <img src="services/${String(i+1).padStart(2,'0')}.svg"
-      alt="${s[0]}" loading="lazy">
-    </div>
-    <b>${s[0]}</b>
-    <small>${s[2]}</small>
-   </button>
-  `).join('')
-  :'<p class="note">لا توجد نتائج. جرّب كلمة بحث أخرى أو اختر كل الأعمال.</p>';
-
- box.querySelectorAll('[data-trade]').forEach(btn=>{
-  btn.onclick=()=>selectTrade(Number(btn.dataset.trade));
- });
-
- if(typeof applyLanguage==='function'&&typeof currentLanguage!=='undefined'){
-  applyLanguage(currentLanguage);
- }
-}
-
-$('serviceSearch')?.addEventListener('input',renderTradeCards);
-$('serviceCategory')?.addEventListener('change',renderTradeCards);
-
-function refreshTradeHeading(){
- if(!selectedTrade)return;
-
- const dict=translations?.[currentLanguage]||{};
- $('tradeTitle').textContent=dict[selectedTrade[0]]||selectedTrade[0];
- $('tradeHint').textContent=dict[selectedTrade[2]]||selectedTrade[2];
-}
-
-function selectTrade(i){
- if(!Number.isInteger(i)||!tradeServices[i])return;
-
- selectedTrade=tradeServices[i];
-
- renderTradeCards();
- refreshTradeHeading();
-
- $('tradeMeasure').value=selectedTrade[3];
- $('tradeResult').classList.add('hidden');
-
- $('tradeCalculator').scrollIntoView({
-  behavior:'smooth',
-  block:'start'
- });
-}
-
-function tradeCalculate(){
- if(!selectedTrade){
-  alert('اختر تخصصاً من مكتبة الأعمال أولاً.');
-  return null;
- }
-
- const mode=$('tradeMeasure').value;
-
- let qty=Number($('tradeQty').value)||0;
- const L=Number($('tradeL').value)||0;
- const W=Number($('tradeW').value)||0;
- const H=Number($('tradeH').value)||0;
-
- if(mode==='area'&&L>0&&W>0)qty=L*W;
- if(mode==='volume'&&L>0&&W>0&&H>0)qty=L*W*H;
- if(mode==='length'&&L>0)qty=L;
-
- const mr=Number($('tradeMaterialRate').value)||0;
- const lr=Number($('tradeLaborRate').value)||0;
- const expenses=Number($('tradeExpenses').value)||0;
- const pr=Number($('tradeProfitRate').value)||0;
-
- if(!Number.isFinite(qty)||qty<=0){
-  alert('أدخل كمية أو قياسات صحيحة أكبر من صفر.');
-  return null;
- }
 
 function renderTradeInvoices(){
  const a=JSON.parse(localStorage.getItem('ba13Invoices')||'[]');
@@ -974,7 +479,7 @@ if(typeof currentLanguage!=='undefined')applyLanguage(currentLanguage);}
 $('tradeCalc').onclick=tradeCalculate;
 $('tradeReset').onclick=()=>{['tradeClient','tradeQty','tradeL','tradeW','tradeH','tradeMaterialRate','tradeLaborRate','tradeExpenses'].forEach(id=>$(id).value='');$('tradeProfitRate').value=15;$('tradeResult').classList.add('hidden')};
 $('tradeSave').onclick=()=>{if(!tradeCalculate())return;let a=JSON.parse(localStorage.getItem('ba13Invoices')||'[]');a.unshift(tradeLast);localStorage.setItem('ba13Invoices',JSON.stringify(a));renderTradeInvoices();alert('تم حفظ الفاتورة على هذا الجهاز')};
-$('tradePrint').onclick=()=>{if(!tradeCalculate())return;const x=tradeLast;const w=window.open('','_blank');if(!w){alert('اسمح بفتح نافذة الطباعة ثم أعد المحاولة');return;}w.document.write(`<html lang="ar" dir="rtl"><meta charset="utf-8"><title>فاتورة BA13 PRO DZ</title><style>body{font-family:Arial;padding:28px;color:#172b3a}h1{color:#12304a}table{width:100%;border-collapse:collapse;margin-top:20px}td{padding:12px;border-bottom:1px solid #ddd}.total{font-size:24px;font-weight:bold;margin-top:24px}</style><h1>BA13 PRO DZ</h1><h2>فاتورة / عرض سعر</h2><p>الزبون: ${x.client}</p><p>الخدمة: ${x.service}</p><p>التاريخ: ${x.date}</p><table><tr><td>الكمية</td><td>${x.quantity.toFixed(2)} (${x.measure})</td></tr><tr><td>المواد</td><td>${money(x.materials)}</td></tr><tr><td>اليد العاملة</td><td>${money(x.labor)}</td></tr><tr><td>مصاريف أخرى</td><td>${money(x.expenses)}</td></tr><tr><td>الربح</td><td>${money(x.profit)}</td></tr></table><div class="total">المجموع: ${money(x.total)}</div><p>شكراً لثقتكم</p><script>window.onload=()=>window.print()<\/script></html>`);w.document.close()};
+$('tradePrint').onclick=()=>{if(!tradeCalculate())return;const x=tradeLast;const w=window.open('','_blank');if(!w){alert('اسمح بفتح نافذة الطباعة ثم أعد المحاولة');return;}w.document.write(`<html lang="ar" dir="rtl"><meta charset="utf-8"><title>فاتورة BA13 PRO DZ</title><style>body{font-family:Arial;padding:28px;color:#172b3a}h1{color:#12304a}table{width:100%;border-collapse:collapse;margin-top:20px}td{padding:12px;border-bottom:1px solid #ddd}.total{font-size:24px;font-weight:bold;margin-top:24px}</style><h1>PRO BUILD 3D</h1><h2>فاتورة / عرض سعر</h2><p>الزبون: ${x.client}</p><p>الخدمة: ${x.service}</p><p>التاريخ: ${x.date}</p><table><tr><td>الكمية</td><td>${x.quantity.toFixed(2)} (${x.measure})</td></tr><tr><td>المواد</td><td>${money(x.materials)}</td></tr><tr><td>اليد العاملة</td><td>${money(x.labor)}</td></tr><tr><td>مصاريف أخرى</td><td>${money(x.expenses)}</td></tr><tr><td>الربح</td><td>${money(x.profit)}</td></tr></table><div class="total">المجموع: ${money(x.total)}</div><p>شكراً لثقتكم</p><script>window.onload=()=>window.print()<\/script></html>`);w.document.close()};
 $('tradeExport').onclick=()=>{const blob=new Blob([JSON.stringify(JSON.parse(localStorage.getItem('ba13Invoices')||'[]'),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='BA13-PRO-DZ-invoices.json';a.click();URL.revokeObjectURL(a.href)};
 
 // Multilingual interface: Arabic, French and English. Add translations to this table to extend it.
@@ -1007,194 +512,9 @@ Object.assign(translations.en,{
 'تم حفظ المشروع على هذا الجهاز':'Project saved on this device','تم حفظ الفاتورة على هذا الجهاز':'Invoice saved on this device'
 });
 
-// PRO BUILD 3D — إضافة 9 لغات جديدة
-Object.assign(translations, {
-es: {
-'اللغة / Langue / Language':'Idioma','جميع تخصصات البناء':'Todos los trabajos de construcción',
-'المواد':'Materiales','مشاريعي':'Mis proyectos','مساعدة':'Ayuda',
-'معلومات المشروع':'Información del proyecto','اسم الزبون / المشروع':'Nombre del cliente / proyecto',
-'نوع الأشغال':'Tipo de trabajo','سقف مستعار':'Techo suspendido',
-'تكسية جدار':'Revestimiento de pared','ديكور جبس':'Decoración de yeso',
-'المساحة (م²)':'Superficie (m²)','احسب المشروع':'Calcular proyecto',
-'حفظ المشروع':'Guardar proyecto','نسخ عرض السعر':'Copiar presupuesto',
-'ملخص التكلفة':'Resumen de costes','تكلفة المواد':'Coste de materiales',
-'اليد العاملة':'Mano de obra','الربح الإضافي':'Beneficio adicional',
-'السعر المقترح للزبون':'Precio propuesto al cliente','الإعدادات':'Configuración',
-'لغة التطبيق':'Idioma de la aplicación','المظهر':'Apariencia',
-'نهاري':'Claro','ليلي':'Oscuro','حفظ الأسعار':'Guardar precios',
-'احسب التكلفة':'Calcular coste','مسح الحقول':'Borrar campos',
-'حفظ الفاتورة':'Guardar factura','طباعة / PDF':'Imprimir / PDF',
-'المشاريع المحفوظة':'Proyectos guardados','تصدير نسخة احتياطية':'Exportar copia de seguridad'
-},
-de: {
-'اللغة / Langue / Language':'Sprache','جميع تخصصات البناء':'Alle Baugewerke',
-'المواد':'Materialien','مشاريعي':'Meine Projekte','مساعدة':'Hilfe',
-'معلومات المشروع':'Projektinformationen','اسم الزبون / المشروع':'Kundenname / Projekt',
-'نوع الأشغال':'Art der Arbeit','سقف مستعار':'Abgehängte Decke',
-'تكسية جدار':'Wandverkleidung','ديكور جبس':'Gipsdekoration',
-'المساحة (م²)':'Fläche (m²)','احسب المشروع':'Projekt berechnen',
-'حفظ المشروع':'Projekt speichern','نسخ عرض السعر':'Angebot kopieren',
-'ملخص التكلفة':'Kostenübersicht','تكلفة المواد':'Materialkosten',
-'اليد العاملة':'Arbeitskosten','الربح الإضافي':'Zusätzlicher Gewinn',
-'السعر المقترح للزبون':'Angebotspreis für Kunden','الإعدادات':'Einstellungen',
-'لغة التطبيق':'App-Sprache','المظهر':'Darstellung',
-'نهاري':'Hell','ليلي':'Dunkel','حفظ الأسعار':'Preise speichern',
-'احسب التكلفة':'Kosten berechnen','مسح الحقول':'Felder löschen',
-'حفظ الفاتورة':'Rechnung speichern','طباعة / PDF':'Drucken / PDF',
-'المشاريع المحفوظة':'Gespeicherte Projekte','تصدير نسخة احتياطية':'Backup exportieren'
-},
-it: {
-'اللغة / Langue / Language':'Lingua','جميع تخصصات البناء':'Tutti i lavori edili',
-'المواد':'Materiali','مشاريعي':'I miei progetti','مساعدة':'Aiuto',
-'معلومات المشروع':'Informazioni sul progetto','اسم الزبون / المشروع':'Nome cliente / progetto',
-'نوع الأشغال':'Tipo di lavoro','سقف مستعار':'Controsoffitto',
-'تكسية جدار':'Rivestimento parete','ديكور جبس':'Decorazione in gesso',
-'المساحة (م²)':'Superficie (m²)','احسب المشروع':'Calcola progetto',
-'حفظ المشروع':'Salva progetto','نسخ عرض السعر':'Copia preventivo',
-'ملخص التكلفة':'Riepilogo costi','تكلفة المواد':'Costo materiali',
-'اليد العاملة':'Manodopera','الربح الإضافي':'Profitto aggiuntivo',
-'السعر المقترح للزبون':'Prezzo proposto al cliente','الإعدادات':'Impostazioni',
-'لغة التطبيق':'Lingua dell’app','المظهر':'Aspetto',
-'نهاري':'Chiaro','ليلي':'Scuro','حفظ الأسعار':'Salva prezzi',
-'احسب التكلفة':'Calcola costo','مسح الحقول':'Cancella campi',
-'حفظ الفاتورة':'Salva fattura','طباعة / PDF':'Stampa / PDF',
-'المشاريع المحفوظة':'Progetti salvati','تصدير نسخة احتياطية':'Esporta backup'
-},
-pt: {
-'اللغة / Langue / Language':'Idioma','جميع تخصصات البناء':'Todos os trabalhos de construção',
-'المواد':'Materiais','مشاريعي':'Os meus projetos','مساعدة':'Ajuda',
-'معلومات المشروع':'Informações do projeto','اسم الزبون / المشروع':'Nome do cliente / projeto',
-'نوع الأشغال':'Tipo de trabalho','سقف مستعار':'Teto falso',
-'تكسية جدار':'Revestimento de parede','ديكور جبس':'Decoração em gesso',
-'المساحة (م²)':'Área (m²)','احسب المشروع':'Calcular projeto',
-'حفظ المشروع':'Guardar projeto','نسخ عرض السعر':'Copiar orçamento',
-'ملخص التكلفة':'Resumo dos custos','تكلفة المواد':'Custo dos materiais',
-'اليد العاملة':'Mão de obra','الربح الإضافي':'Lucro adicional',
-'السعر المقترح للزبون':'Preço proposto ao cliente','الإعدادات':'Definições',
-'لغة التطبيق':'Idioma da aplicação','المظهر':'Aparência',
-'نهاري':'Claro','ليلي':'Escuro','حفظ الأسعار':'Guardar preços',
-'احسب التكلفة':'Calcular custo','مسح الحقول':'Limpar campos',
-'حفظ الفاتورة':'Guardar fatura','طباعة / PDF':'Imprimir / PDF',
-'المشاريع المحفوظة':'Projetos guardados','تصدير نسخة احتياطية':'Exportar cópia de segurança'
-},
-tr: {
-'اللغة / Langue / Language':'Dil','جميع تخصصات البناء':'Tüm inşaat işleri',
-'المواد':'Malzemeler','مشاريعي':'Projelerim','مساعدة':'Yardım',
-'معلومات المشروع':'Proje bilgileri','اسم الزبون / المشروع':'Müşteri / proje adı',
-'نوع الأشغال':'İş türü','سقف مستعار':'Asma tavan',
-'تكسية جدار':'Duvar kaplama','ديكور جبس':'Alçı dekorasyonu',
-'المساحة (م²)':'Alan (m²)','احسب المشروع':'Projeyi hesapla',
-'حفظ المشروع':'Projeyi kaydet','نسخ عرض السعر':'Teklifi kopyala',
-'ملخص التكلفة':'Maliyet özeti','تكلفة المواد':'Malzeme maliyeti',
-'اليد العاملة':'İşçilik','الربح الإضافي':'Ek kâr',
-'السعر المقترح للزبون':'Müşteriye önerilen fiyat','الإعدادات':'Ayarlar',
-'لغة التطبيق':'Uygulama dili','المظهر':'Görünüm',
-'نهاري':'Açık','ليلي':'Koyu','حفظ الأسعار':'Fiyatları kaydet',
-'احسب التكلفة':'Maliyeti hesapla','مسح الحقول':'Alanları temizle',
-'حفظ الفاتورة':'Faturayı kaydet','طباعة / PDF':'Yazdır / PDF',
-'المشاريع المحفوظة':'Kaydedilen projeler','تصدير نسخة احتياطية':'Yedek dışa aktar'
-},
-ru: {
-'اللغة / Langue / Language':'Язык','جميع تخصصات البناء':'Все строительные работы',
-'المواد':'Материалы','مشاريعي':'Мои проекты','مساعدة':'Помощь',
-'معلومات المشروع':'Информация о проекте','اسم الزبون / المشروع':'Имя клиента / проект',
-'نوع الأشغال':'Тип работы','سقف مستعار':'Подвесной потолок',
-'تكسية جدار':'Облицовка стен','ديكور جبس':'Гипсовый декор',
-'المساحة (م²)':'Площадь (м²)','احسب المشروع':'Рассчитать проект',
-'حفظ المشروع':'Сохранить проект','نسخ عرض السعر':'Копировать смету',
-'ملخص التكلفة':'Итоговая стоимость','تكلفة المواد':'Стоимость материалов',
-'اليد العاملة':'Работа','الربح الإضافي':'Дополнительная прибыль',
-'السعر المقترح للزبون':'Цена для клиента','الإعدادات':'Настройки',
-'لغة التطبيق':'Язык приложения','المظهر':'Внешний вид',
-'نهاري':'Светлый','ليلي':'Тёмный','حفظ الأسعار':'Сохранить цены',
-'احسب التكلفة':'Рассчитать стоимость','مسح الحقول':'Очистить поля',
-'حفظ الفاتورة':'Сохранить счёт','طباعة / PDF':'Печать / PDF',
-'المشاريع المحفوظة':'Сохранённые проекты','تصدير نسخة احتياطية':'Экспорт резервной копии'
-},
-zh: {
-'اللغة / Langue / Language':'语言','جميع تخصصات البناء':'所有建筑工程',
-'المواد':'材料','مشاريعي':'我的项目','مساعدة':'帮助',
-'معلومات المشروع':'项目信息','اسم الزبون / المشروع':'客户 / 项目名称',
-'نوع الأشغال':'工程类型','سقف مستعار':'吊顶',
-'تكسية جدار':'墙面装饰','ديكور جبس':'石膏装饰',
-'المساحة (م²)':'面积 (平方米)','احسب المشروع':'计算项目',
-'حفظ المشروع':'保存项目','نسخ عرض السعر':'复制报价',
-'ملخص التكلفة':'费用摘要','تكلفة المواد':'材料费用',
-'اليد العاملة':'人工费用','الربح الإضافي':'额外利润',
-'السعر المقترح للزبون':'客户报价','الإعدادات':'设置',
-'لغة التطبيق':'应用语言','المظهر':'外观',
-'نهاري':'浅色','ليلي':'深色','حفظ الأسعار':'保存价格',
-'احسب التكلفة':'计算费用','مسح الحقول':'清空字段',
-'حفظ الفاتورة':'保存发票','طباعة / PDF':'打印 / PDF',
-'المشاريع المحفوظة':'已保存项目','تصدير نسخة احتياطية':'导出备份'
-},
-ja: {
-'اللغة / Langue / Language':'言語','جميع تخصصات البناء':'すべての建築工事',
-'المواد':'材料','مشاريعي':'マイプロジェクト','مساعدة':'ヘルプ',
-'معلومات المشروع':'プロジェクト情報','اسم الزبون / المشروع':'顧客名 / プロジェクト名',
-'نوع الأشغال':'工事の種類','سقف مستعار':'吊り天井',
-'تكسية جدار':'壁面仕上げ','ديكور جبس':'石膏装飾',
-'المساحة (م²)':'面積 (m²)','احسب المشروع':'プロジェクトを計算',
-'حفظ المشروع':'プロジェクトを保存','نسخ عرض السعر':'見積もりをコピー',
-'ملخص التكلفة':'費用の概要','تكلفة المواد':'材料費',
-'اليد العاملة':'人件費','الربح الإضافي':'追加利益',
-'السعر المقترح للزبون':'顧客への提示価格','الإعدادات':'設定',
-'لغة التطبيق':'アプリの言語','المظهر':'外観',
-'نهاري':'ライト','ليلي':'ダーク','حفظ الأسعار':'価格を保存',
-'احسب التكلفة':'費用を計算','مسح الحقول':'入力を消去',
-'حفظ الفاتورة':'請求書を保存','طباعة / PDF':'印刷 / PDF',
-'المشاريع المحفوظة':'保存したプロジェクト','تصدير نسخة احتياطية':'バックアップをエクスポート'
-},
-nl: {
-'اللغة / Langue / Language':'Taal','جميع تخصصات البناء':'Alle bouwwerkzaamheden',
-'المواد':'Materialen','مشاريعي':'Mijn projecten','مساعدة':'Help',
-'معلومات المشروع':'Projectinformatie','اسم الزبون / المشروع':'Klantnaam / project',
-'نوع الأشغال':'Soort werk','سقف مستعار':'Verlaagd plafond',
-'تكسية جدار':'Wandbekleding','ديكور جبس':'Gipsdecoratie',
-'المساحة (م²)':'Oppervlakte (m²)','احسب المشروع':'Project berekenen',
-'حفظ المشروع':'Project opslaan','نسخ عرض السعر':'Offerte kopiëren',
-'ملخص التكلفة':'Kostenoverzicht','تكلفة المواد':'Materiaalkosten',
-'اليد العاملة':'Arbeidskosten','الربح الإضافي':'Extra winst',
-'السعر المقترح للزبون':'Voorgestelde klantprijs','الإعدادات':'Instellingen',
-'لغة التطبيق':'App-taal','المظهر':'Weergave',
-'نهاري':'Licht','ليلي':'Donker','حفظ الأسعار':'Prijzen opslaan',
-'احسب التكلفة':'Kosten berekenen','مسح الحقول':'Velden wissen',
-'حفظ الفاتورة':'Factuur opslaan','طباعة / PDF':'Afdrukken / PDF',
-'المشاريع المحفوظة':'Opgeslagen projecten','تصدير نسخة احتياطية':'Back-up exporteren'
-}
-});
-
-// إضافة اللغات إلى قائمتي الاختيار تلقائياً
-const extraLanguages = [
-['es','Español'],['de','Deutsch'],['it','Italiano'],
-['pt','Português'],['tr','Türkçe'],['ru','Русский'],
-['zh','中文'],['ja','日本語'],['nl','Nederlands']
-];
-
-['languageSelect','settingsLanguage'].forEach(id => {
-  const select = document.getElementById(id);
-  if (!select) return;
-  extraLanguages.forEach(([code,name]) => {
-    if (!Array.from(select.options).some(option => option.value === code)) {
-      const option = document.createElement('option');
-      option.value = code;
-      option.textContent = name;
-      select.appendChild(option);
-    }
-  });
-});
-  
 let currentLanguage=localStorage.getItem('ba13language')||'ar';
 const originalText=new WeakMap(), originalPlaceholders=new WeakMap(), originalOptions=new WeakMap();
 function applyLanguage(lang){currentLanguage=translations[lang]?lang:'ar';localStorage.setItem('ba13language',currentLanguage);document.documentElement.lang=currentLanguage;document.documentElement.dir=currentLanguage==='ar'?'rtl':'ltr';$('languageSelect').value=currentLanguage;if($('settingsLanguage'))$('settingsLanguage').value=currentLanguage;const dict=translations[currentLanguage]||{};const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=walk.nextNode()){if(!originalText.has(n))originalText.set(n,n.nodeValue);const raw=originalText.get(n),trim=raw.trim();n.nodeValue=dict[trim]?raw.replace(trim,dict[trim]):raw;}document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(el=>{if(!originalPlaceholders.has(el))originalPlaceholders.set(el,el.placeholder);const v=originalPlaceholders.get(el);el.placeholder=dict[v]||v});document.querySelectorAll('option').forEach(el=>{if(!originalOptions.has(el))originalOptions.set(el,el.textContent);const v=originalOptions.get(el).trim();el.textContent=dict[v]||originalOptions.get(el)});document.querySelectorAll('[aria-label]').forEach(el=>{if(dict[el.getAttribute('aria-label')])el.setAttribute('aria-label',dict[el.getAttribute('aria-label')])});}
-  $('settingsLanguage').addEventListener('change',e=>{
- applyLanguage(e.target.value);
- renderPrices();
- renderProjects();
- renderTradeCards();
- renderTradeInvoices();
- refreshTradeHeading();
-});
 $('languageSelect').addEventListener('change',e=>{renderPrices();renderProjects();renderTradeCards();renderTradeInvoices();applyLanguage(e.target.value);$('settingsLanguage').value=e.target.value;refreshTradeHeading();});
 
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['calc','services','materials','projects','settings','help'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab));if(b.dataset.tab==='projects')renderProjects();if(b.dataset.tab==='services')renderTradeInvoices()});
